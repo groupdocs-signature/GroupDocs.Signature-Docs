@@ -3,89 +3,114 @@ id: evaluation-limitations-and-licensing-of-groupdocs-signature
 url: signature/net/evaluation-limitations-and-licensing-of-groupdocs-signature
 title: Evaluation Limitations and Licensing of GroupDocs.Signature
 weight: 5
-description: "free electronic signature api version is available to evaluate the API which will be similar as licensed but with few limitations"
-keywords: electronic signature api, ee electronic signature api, signature api
+description: "GroupDocs.Signature for .NET offers a Free Trial and a 30-day Temporary License for evaluation. Learn the evaluation limitations and how to apply a license from a file, a stream, or metered keys."
+keywords: free signature, license, temporary license, evaluation, trial, metered, electronic signature api, signature api
 productName: GroupDocs.Signature for .NET
 hideChildren: False 
 toc: True
 ---
+
+To help you explore the library quickly, GroupDocs.Signature offers a Free Trial and a 30-day Temporary License for evaluation, along with various purchase plans.
+
 {{< alert style="info" >}}
-You can use GroupDocs.Signature without the license. The usage and functionalities are pretty much same as the licensed one but you will face few limitations while using the non-licensed API.
+General policies and practices for evaluating, licensing, and purchasing our products are described in the [Purchase Policies and FAQ](https://purchase.groupdocs.com/policies/) section.
 {{< /alert >}}
 
-## Evaluation Limitations
+## Free Trial or Temporary License
 
-You can easily download GroupDocs.Signature for evaluation. The evaluation download is the same as the purchased download. The evaluation version simply becomes licensed when you add a few lines of code to apply the license. You will face following limitations while using the API without the license:
+You can try GroupDocs.Signature without purchasing a license.
 
-* Documents with more than 2 pages are not processed: signing, search, verification, previews and document information throw `GroupDocsSignatureException` with the message "The number of pages cannot exceed 2 in a trial version".
-* Trial badges are placed in the document on the top of each page.
-* Search returns masked values (for example, the text of a text signature is replaced with an evaluation notice), so verification of a correctly signed document fails.
+### Free Trial
 
-## Licensing
+The evaluation version is the same package as the licensed one: it becomes fully licensed when you apply a license, as described below. Without a license, the following limitations apply:
 
-The license file contains details such as the product name, number of developers it is licensed to, subscription expiry date and so on. It contains the digital signature, so don't modify the file. Even inadvertent addition of an extra line break into the file will invalidate it. You need to set a license before utilizing GroupDocs.Signature API if you want to avoid its evaluation limitations.
-The license can be loaded from a file or stream object. The easiest way to set a license is to put the license file in the same folder as the GroupDocs.Signature.dll file and specify the file name, without a path, as shown in the examples below.
+| Operation | Limitation |
+| --- | --- |
+| Every operation | Documents with more than two pages are not processed. Signing, searching, verifying, generating previews, or getting document information throws `GroupDocsSignatureException` with the message "The number of pages cannot exceed 2 in a trial version". |
+| Sign | An evaluation line ("Created with evaluation version of GroupDocs.Signature") is added to every page of the signed document. |
+| Search | Found signatures report masked values. A text signature's text is replaced by the evaluation notice. A barcode or QR code value comes back with its last characters replaced by `*`, followed by an evaluation notice. |
+| Verify | Text, barcode, and QR code verification compares against the masked values, so `IsValid` is `false` even for a document that carries the expected signature. |
 
-### Setting License from File
+### Temporary License
 
-The code below will explain how to set product license.
+To test GroupDocs.Signature without these limitations, request a 30-day Temporary License. For more information, see the [Get a Temporary License](https://purchase.groupdocs.com/temporary-license) page.
+
+## How to Set Up a License
+
+{{< alert style="info" >}}
+For information on pricing, visit the [Pricing Information](https://purchase.groupdocs.com/pricing/) page.
+{{< /alert >}}
+
+The license file contains details such as the product name, the number of developers it is licensed to, and the subscription expiry date. It also contains a digital signature, so do not change the file: even an extra line break makes the license invalid.
+
+Once you have a license, apply it in one of the ways below. A license should be set:
+
+- only once per application, and
+- before you use any other GroupDocs.Signature class.
+
+{{< alert style="tip" >}}
+The license can be set more than once per application, but set it only once: each `SetLicense` call takes processing time. In a console or desktop application, set it in the startup code. In an ASP.NET Core application, set it in `Program.cs` before the application starts. In an ASP.NET (.NET Framework) application, set it in `Application_Start` in `Global.asax`, not in `Page_Load`.
+{{< /alert >}}
+
+### Set License from a File
+
+The following code sets a license from a file. The easiest way is to put the license file in the same folder as `GroupDocs.Signature.dll` and give the file name without a path:
 
 ```csharp
-// For complete examples and data files, please go to https://github.com/groupdocs-Signature/GroupDocs.Signature-for-.NET
-// Setup license.
+using GroupDocs.Signature;
+
+// The license file next to GroupDocs.Signature.dll; change the name to match yours
+string licensePath = "GroupDocs.Signature.lic";
+
+// Apply the license once, before using any other GroupDocs.Signature API
 License license = new License();
 license.SetLicense(licensePath);
 ```
 
-#### Setting License from Stream
+{{< alert style="tip" >}}
+To check that the license works, sign a test document and make sure that no evaluation line appears on its pages.
+{{< /alert >}}
 
-The following example shows how to load a license from a stream.
+### Set License from a Stream
+
+`SetLicense` also accepts a readable stream, such as an open file or a `MemoryStream` holding the license bytes:
 
 ```csharp
-// For complete examples and data files, please go to https://github.com/groupdocs-Signature/GroupDocs.Signature-for-.NET
-using (FileStream fileStream = File.OpenRead("GroupDocs.Signature.lic"))
+using System.IO;
+using GroupDocs.Signature;
+
+using (FileStream stream = File.OpenRead("GroupDocs.Signature.lic"))
 {
     License license = new License();
-    license.SetLicense(fileStream);
+    license.SetLicense(stream);
 }
 ```
 
-{{< alert style="info" >}}
-Calling License.SetLicense multiple times is not harmful but simply wastes processor time. If you are developing a Windows Forms or console application, call License.SetLicense in your startup code, before using GroupDocs.Signature classes.
-When developing an ASP.NET application, you can call License.SetLicense from the Global.asax.cs (Global.asax.vb) file in the Application\_Start protected method. It is called once when the application starts.  
-Do not call License.SetLicense from within Page\_Load methods since it means the license will be loaded every time a web page is loaded.
-{{< /alert >}}
+### Set Metered License
 
-#### Setting Metered License
+A [Metered License](https://reference.groupdocs.com/signature/net/groupdocs.signature/metered) is an alternative to a license file. It is a usage-based licensing model that may suit customers who prefer to be billed for actual API usage. For more information, refer to the [Metered Licensing FAQ](https://purchase.groupdocs.com/faqs/licensing/metered).
 
-{{< alert style="info" >}}
-You can also set [Metered](https://reference.groupdocs.com/signature/net/groupdocs.signature/metered) license as an alternative to license file. It is a new licensing mechanism that will be used along with existing licensing method. It is useful for the customers who want to be billed based on the usage of the API features. For more details, please refer to [Metered Licensing FAQ](https://purchase.groupdocs.com/faqs/licensing/metered) section.
-{{< /alert >}}
-Here are the simple steps to use the `Metered` class.
+To use it:
 
-1. Create an instance of `Metered` class.
-2. Pass public & private keys to `SetMeteredKey` method.
-3. Do processing (perform task).
-4. Call method `GetConsumptionQuantity` of the `Metered` class.
-5. It will return the amount/quantity of API requests that you have consumed so far.
-6. Call method `GetConsumptionCredit` of the `Metered` class.
-7. It will return the credit that you have consumed so far.
-
-Following is the sample code demonstrating how to use `Metered` class.
+1. Create an instance of the `Metered` class.
+2. Pass your public and private keys to the `SetMeteredKey` method.
+3. Process your documents.
+4. Call `Metered.GetConsumptionQuantity()` to get the amount of data processed so far, in megabytes.
+5. Call `Metered.GetConsumptionCredit()` to get the number of credits consumed so far.
 
 ```csharp
-// For complete examples and data files, please go to https://github.com/groupdocs-Signature/GroupDocs.Signature-for-.NET
-string publicKey = ""; // Your public license key
-string privateKey = ""; // Your private license key
+using System;
+using GroupDocs.Signature;
 
+string publicKey = "*****";  // Your public key
+string privateKey = "*****"; // Your private key
+
+// Activate metered (pay-as-you-go) billing for this process
 Metered metered = new Metered();
 metered.SetMeteredKey(publicKey, privateKey);
 
-// Get amount (MB) consumed
-decimal amountConsumed = GroupDocs.Signature.Metered.GetConsumptionQuantity();
-Console.WriteLine("Amount (MB) consumed: " + amountConsumed);
+// ... process your documents here ...
 
-// Get count of credits consumed
-decimal creditsConsumed = GroupDocs.Signature.Metered.GetConsumptionCredit();
-Console.WriteLine("Credits consumed: " + creditsConsumed);
+Console.WriteLine("MB processed: " + Metered.GetConsumptionQuantity());
+Console.WriteLine("Credits used: " + Metered.GetConsumptionCredit());
 ```
