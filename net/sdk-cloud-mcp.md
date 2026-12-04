@@ -22,7 +22,7 @@ GroupDocs.Signature reaches .NET applications in three ways. They share the sign
 | **Where documents go** | Stay on your machine or server | Uploaded to GroupDocs Cloud storage | Stay on the machine that runs the server |
 | **Internet access** | Not needed to sign or verify; time stamps, certificate chain and revocation checks, and metered licences contact their servers when you use them | Required | Not needed once installed |
 | **What you can do** | Every signature type and operation: sign, search, verify, update, delete, previews, document info | Signing, verification and search through REST endpoints | Sign with text, QR code, barcode or digital signatures, verify signatures, search existing signatures, read document information |
-| **Runs on** | .NET Framework 4.6.2 or later (Windows); .NET 6, .NET 8 and .NET 10 (Windows, Linux, macOS) | Any platform that can make HTTPS calls | .NET server, or its Docker image |
+| **Runs on** | .NET Framework 4.6.2 to 4.8.1 (Windows); .NET 6, .NET 8 and .NET 10 (Windows, Linux, macOS) | Any platform that can make HTTPS calls | .NET server, or its Docker image |
 | **Licensing** | GroupDocs.Signature license (evaluation mode without one) | GroupDocs Cloud subscription | GroupDocs.Signature license |
 
 ## Choose the SDK when
@@ -36,7 +36,7 @@ Start with [Installation]({{< ref "signature/net/getting-started/installation.md
 ## Choose GroupDocs.Signature Cloud when
 
 - You prefer a managed service to installing and updating a package.
-- Your application already works with cloud storage, or runs where installing native dependencies (such as libgdiplus on Linux) is not possible.
+- Your application already works with cloud storage, or runs where you cannot install packages such as fonts.
 
 See the [GroupDocs.Signature Cloud documentation](https://docs.groupdocs.cloud/signature/).
 

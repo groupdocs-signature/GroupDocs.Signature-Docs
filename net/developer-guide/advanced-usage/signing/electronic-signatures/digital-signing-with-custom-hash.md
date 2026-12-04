@@ -180,6 +180,7 @@ Let's break down the implementation into clear steps:
 
 ### Important Notes
 
+* Starting with version 26.12, for PDF documents the certificate given as a file or a stream does not need a private key when `CustomSignHash` is set. The signing key can stay in a hardware security module or a key vault. Without `CustomSignHash` a private key is still required.
 * Make sure your certificate file is valid and accessible
 * Keep your certificate password secure and never hardcode it in production code
 * The custom hash implementation should handle the signing process securely

@@ -73,6 +73,8 @@ using (Signature signature = new Signature("sample.pdf"))
 ### Summary
 This guide demonstrates how to add QR code signatures to documents using [**GroupDocs.Signature**](https://products.groupdocs.com/signature/net) . It includes steps for generating a QR code signature, configuring its properties like size and encoding, and applying it to a document. QR code signatures can be used for quick verification of the signed document.
 
+Starting with version 26.12, set `QrCodeSignOptions.TextEncoding` to `QrCodeTextEncoding.Utf8` for text with non-Latin characters. See [Sign document with QR-code signature - advanced]({{< ref "signature/net/developer-guide/advanced-usage/signing/sign-document-with-qr-code-signature-advanced.md" >}}).
+
 ### Advanced Usage Topics
 
 To learn more about document eSign features, please refer to the [advanced usage section]({{< ref "signature/net/developer-guide/advanced-usage/_index.md" >}}).

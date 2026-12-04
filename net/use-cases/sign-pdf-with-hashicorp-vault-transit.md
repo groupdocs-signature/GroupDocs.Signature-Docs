@@ -124,11 +124,11 @@ var options = new DigitalSignOptions
 };
 ```
 
-`new DigitalSignature(certificate)` is required here. The `DigitalSignOptions(path)` constructor expects a certificate file that contains a private key, and a public-only certificate makes it fail with "Specified certificate doesn't contain private key" - a confusing message when the whole design is that there is no private key to give.
+`new DigitalSignature(certificate)` is required here. The `DigitalSignOptions(path)` constructor expects a certificate file that contains a private key, and a public-only certificate makes it fail with "Specified certificate doesn't contain private key" - a confusing message when the whole design is that there is no private key to give. Starting with version 26.12, a PDF can also be signed with `new DigitalSignOptions(path)` and a certificate file without a private key when `CustomSignHash` is set.
 
 ### Real-World Example
 
-`SignTime = DateTime.Now` matters more than it looks. A local time is written into the PDF with its UTC offset; the default UTC time is written without one, and Adobe Acrobat then reads it as the reader's own local time. If that shifts the signing moment to before the certificate's start, Acrobat reports "Signer's identity is invalid because it has expired or is not yet valid" on a signature that is perfectly good.
+`SignTime = DateTime.Now` matters more than it looks. A local time is written into the PDF with its UTC offset; the default UTC time is written without one, and Adobe Acrobat then reads it as the reader's own local time. If that shifts the signing moment to before the certificate's start, Acrobat reports "Signer's identity is invalid because it has expired or is not yet valid" on a signature that is perfectly good. Starting with version 26.12, .NET 6, .NET 8 and .NET 10 store the PDF signing time as local time with its time zone, as .NET Framework does.
 
 ### Troubleshooting
 

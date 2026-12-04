@@ -66,6 +66,8 @@ using (Signature signature = new Signature("signed.pdf"))
 }
 ```
 
+Starting with version 26.12, `SubjectName`, `IssuerName` and `Comments` also filter PDF documents (for PDF, `Comments` is compared with the signing reason), and `SubjectName` and `IssuerName` also filter spreadsheets and presentations. In every format, `SubjectName` and `IssuerName` match a part of the name, ignoring case.
+
 ## More resources
 
 ### GitHub Examples

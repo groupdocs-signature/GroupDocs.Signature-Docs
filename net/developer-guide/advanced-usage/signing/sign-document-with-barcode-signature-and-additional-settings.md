@@ -80,6 +80,27 @@ using (Signature signature = new Signature("sample.docx"))
  }
 ```
 
+## JapanPost and GS1 DataBar barcodes
+
+Starting with version 26.12:
+
+* `BarcodeTypes.JapanPost` is a new postal barcode type. Its text has at least 7 characters.
+* GS1 DataBar barcodes need text in the GS1 format, such as `(01)12345678901231`. Signing with other text fails with an error such as "Expected '(' in GS1 element string".
+* `BarcodeTypes.GS1Aztec` and `BarcodeTypes.GS1MicroPdf417` have the `TypeIndex` 67 and 68. Before, both had 66, the index of `GS1DotCode`. If you store `TypeIndex` values, store `TypeName` instead.
+
+```csharp
+using (Signature signature = new Signature("sample.pdf"))
+{
+    // the postal code, then the address numbers
+    BarcodeSignOptions options = new BarcodeSignOptions("15400233-16-4-205", BarcodeTypes.JapanPost)
+    {
+        Left = 100,
+        Top = 100
+    };
+    signature.Sign("signed.pdf", options);
+}
+```
+
 ## More resources
 
 ### GitHub Examples

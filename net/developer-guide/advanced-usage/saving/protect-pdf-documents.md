@@ -102,6 +102,30 @@ using (Signature signature = new Signature("sample.pdf", loadOptions))
 }
 ```
 
+### Passwords of a signed PDF document
+
+Starting with version 26.12:
+
+* A PDF saved with `SaveOptions.Password` gets a random owner password when `PdfSaveOptions.PermissionsPassword` is not set. Before, the owner password was empty, and many readers opened the document with an empty password. Such a PDF now needs its password in every reader. To change its permissions later, set `PermissionsPassword`.
+* `Password` and `PermissionsPassword` also apply to digitally signed PDF documents. The document is protected before it is signed, so the signature stays valid.
+* `PermissionsPassword` set on its own protects the permissions of the document.
+
+```csharp
+using (Signature signature = new Signature("sample.pdf"))
+{
+    DigitalSignOptions signOptions = new DigitalSignOptions("certificate.pfx") { Password = "1234567890" };
+    PdfSaveOptions saveOptions = new PdfSaveOptions
+    {
+        // the password to open the document
+        Password = "1234567890",
+        UseOriginalPassword = false,
+        // the password that protects the permissions
+        PermissionsPassword = "0987654321"
+    };
+    signature.Sign("signed.pdf", signOptions, saveOptions);
+}
+```
+
 ## More resources
 
 ### GitHub Examples

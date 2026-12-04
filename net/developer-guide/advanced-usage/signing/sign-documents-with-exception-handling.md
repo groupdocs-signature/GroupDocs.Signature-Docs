@@ -50,6 +50,8 @@ Starting with GroupDocs.Signature for .NET 26.9, `Sign` also throws [GroupDocsSi
 
 `Sign` also throws when the time-stamp authority set in `PdfDigitalSignature.TimeStamp` cannot be reached or rejects the request. See [Sign PDF document with a time stamp]({{< ref "signature/net/developer-guide/advanced-usage/signing/electronic-signatures/sign-pdf-document-with-timestamp.md" >}}).
 
+Starting with version 26.12, signing a PDF document with `DigitalSignOptions` that have no certificate file, stream or `DigitalSignature.Certificate` fails at once with `GroupDocsSignatureException` "Digital Signature requires Certificate", before the document is loaded.
+
 ## More resources
 
 ### GitHub Examples

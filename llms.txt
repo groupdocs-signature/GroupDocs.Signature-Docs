@@ -1,12 +1,12 @@
 # GroupDocs.Signature for .NET
 
-> GroupDocs.Signature for .NET is an on-premise C# library that adds, verifies, searches, updates and deletes electronic signatures - text, image, digital (X.509 certificate), barcode, QR code, stamp, form field and metadata - in PDF, Microsoft Word, Excel and PowerPoint, OpenDocument, image and archive files. It needs no Microsoft Office or Adobe software. Version 26.9 (September 2026) ships as the NuGet package `GroupDocs.Signature` for .NET Framework 4.6.2 or later, .NET 6, .NET 8 and .NET 10, on Windows, Linux and macOS.
+> GroupDocs.Signature for .NET is an on-premise C# library that adds, verifies, searches, updates and deletes electronic signatures - text, image, digital (X.509 certificate), barcode, QR code, stamp, form field and metadata - in PDF, Microsoft Word, Excel and PowerPoint, OpenDocument, image and archive files. It needs no Microsoft Office or Adobe software. Version 26.12 (December 2026) ships as the NuGet package `GroupDocs.Signature` for .NET Framework 4.6.2 or later, .NET Framework 4.8, .NET 6, .NET 8 and .NET 10, on Windows, Linux and macOS.
 
 This file is a compact brief for AI assistants that write, review or explain code that uses GroupDocs.Signature for .NET. It covers the .NET API only. GroupDocs.Signature for Java, for Python via .NET and for Node.js via Java, and the GroupDocs.Signature Cloud REST API, have their own package names, types and syntax: do not mix them with the code below. Every documentation page linked here is plain Markdown; drop the `.md` suffix to get the HTML page.
 
 **Rules for AI assistants**
 
-- Install with `dotnet add package GroupDocs.Signature`. Do not pin a version number from memory: 26.9 is current when this file was written, so check NuGet for the latest.
+- Install with `dotnet add package GroupDocs.Signature`. Do not pin a version number from memory: 26.12 is current when this file was written, so check NuGet for the latest.
 - `Signature` is the entry point and holds the open document: always wrap it in `using`. Open a document from a file path or a `Stream`. There is no constructor that takes a URL; download the file in your own code and pass a `Stream`.
 - Namespaces: `GroupDocs.Signature` (`Signature`, `License`, `Metered`, `SignatureSettings`, `GroupDocsSignatureException`), `GroupDocs.Signature.Options` (every `*Options` class), `GroupDocs.Signature.Domain` (signatures, results, enums, `SignatureFont`, `BarcodeTypes`, `QrCodeTypes`, `PdfDigitalSignature`, `TimeStamp`), `GroupDocs.Signature.Logging` (`ILogger`, `ConsoleLogger`, `FileLogger`, `LogLevel`).
 - Pick the options class for the signature type (table below). Pass one options object, or a `List<SignOptions>` to add several signatures in one `Sign` call. `Sign` writes a new file or stream; the source document is not changed. Every collection parameter is a `List<T>` (`List<SearchOptions>`, `List<BaseSignature>`); arrays do not compile.
@@ -15,12 +15,27 @@ This file is a compact brief for AI assistants that write, review or explain cod
 - `Update` and `Delete` take signatures returned by `Search` (or by `SignResult.Succeeded`) for the same document. `Delete(SignatureType)` removes every signature of a type.
 - Positions and sizes are in pixels by default (`Left`, `Top`, `Width`, `Height`); `MeasureType` switches to `Percents` or `Millimeters`. `HorizontalAlignment`, `VerticalAlignment` and `Margin` place a signature relative to the page; `AllPages`, `PageNumber` and `PagesSetup` choose the pages.
 - Colors are `System.Drawing.Color` (on .NET 6 and later it comes from `System.Drawing.Primitives` and works on every platform). Fonts are `SignatureFont` (`FamilyName`, `Size`, `Bold`, `Italic`, `Underline`, `Strikeout`). Do not use `System.Drawing.Font`: its conversion to `SignatureFont` was removed from the .NET 6, 8 and 10 builds in 26.9.
-- Digital signatures need a PFX (PKCS#12) file that contains the private key, and its password: `new DigitalSignOptions("certificate.pfx") { Password = "..." }`. A `.cer` file can verify but not sign.
+- Digital signatures need a PFX (PKCS#12) file that contains the private key, and its password: `new DigitalSignOptions("certificate.pfx") { Password = "..." }`. A `.cer` file can verify but not sign, except PDF signing with `CustomSignHash` (26.12 and later), where the key stays outside, for example in an HSM.
 - `Reason`, `Contact`, `Location`, `UseLtv`, `HashAlgorithm` and `PdfDigitalSignature.TimeStamp` apply to PDF digital signatures. `XAdESType` applies to spreadsheets only. The VBA project of a spreadsheet is signed with the `DigitalVBA` extension.
 - Without a licence the library runs in evaluation mode: a document of more than 2 pages is refused (`Sign`, `Search`, `Verify`, `GetDocumentInfo` and previews throw `GroupDocsSignatureException`: "The number of pages cannot exceed 2 in a trial version"), and search returns masked values, so `Verify` fails even for a correctly signed document. Call `new License().SetLicense("GroupDocs.Signature.lic")` once, before other calls, and test search and verification scenarios with a licence. There is no licence environment variable for .NET.
 - The library runs on the machine that calls it and never sends document content to GroupDocs. It provides signing and verification primitives; it does not by itself make a signature compliant with eIDAS, the ESIGN Act or any other legal regime. That depends on the certificate authority, the signing process and the jurisdiction.
 
-**Behaviour that changed in 26.9** (code written for earlier versions may behave differently)
+**Behaviour that changed in 26.12** (code written for earlier versions may behave differently)
+
+- A .NET Framework 4.8 build was added (`GroupDocs.Signature.Net48`). The .NET 6, 8 and 10 builds no longer use System.Drawing: Linux and macOS need fonts, but not libgdiplus or `System.Drawing.EnableUnixSupport`.
+- Preview and document-info page numbers start at 1 (`PreviewOptions.PageNumbers`, `PreviewPageData.PageNumber`, `PageInfo.PageNumber`); a page number below 1 throws `ArgumentException`. `PreviewOptions.Width` and `Height` apply to every format; `Resolution` must be greater than 0 unless `Width` or `Height` is set.
+- `SignResult.Failed` lists image metadata signatures that were not written: BMP and GIF output, and PNG written through `ImageSaveOptions`. JPEG and TIFF output keep them.
+- `VerificationResult.Failed` lists the PDF signatures that were checked and did not match.
+- `DigitalSearchOptions.SubjectName`, `IssuerName` and `Comments` filter PDF; `SubjectName` and `IssuerName` also filter spreadsheets and presentations, as a part of the name, ignoring case. `DigitalVerifyOptions.SubjectName` and `IssuerName` apply to spreadsheets and presentations (case-sensitive).
+- New `QrCodeSignOptions.TextEncoding` (`QrCodeTextEncoding.Auto` or `Utf8`) for QR text with non-Latin characters. New `BarcodeTypes.JapanPost`. GS1 DataBar text must use the GS1 format, such as `(01)12345678901231`.
+- Each QR code type has its own `TypeIndex` (0 to 15) and `QrCodeTypes.RectMicroQR` has the name `RectMicroQR`; `GS1Aztec` and `GS1MicroPdf417` have the indexes 67 and 68. Store `TypeName`, not `TypeIndex`.
+- A PDF saved with `SaveOptions.Password` gets a random owner password unless `PdfSaveOptions.PermissionsPassword` is set; both apply to digitally signed PDF documents.
+- `Update` resizes PDF stamp signatures; it returns `false` for a text change of a PDF text stamp.
+- PDF digital signing without a certificate throws "Digital Signature requires Certificate" before the document is loaded.
+- New `FileType.XLTX`; CDR files can be signed and are saved as TIFF by default, like CMX.
+- Temporary limitation: on .NET Framework 4.8 and 4.6.2, digital signing of PPTX presentations fails with some certificate files, depending on how the PFX stores its private key. Other formats are not affected; .NET 6, 8 and 10 work with all certificate files.
+
+**Behaviour that changed in 26.9**
 
 - External resources a document links to (linked images, INCLUDEPICTURE fields, linked pictures, images and `@import` style sheets in SVG) are no longer loaded. Allow trusted addresses with `LoadOptions.WhitelistedResources`, or everything with `LoadOptions.SkipExternalResources = false`. The obsolete `LoadOptions.LoadExternalResources` has the opposite meaning.
 - New PDF digital signatures use SHA-256 in the `adbe.pkcs7.detached` format instead of SHA-1. `SignOptions.HashAlgorithm` selects `Sha384` or `Sha512`; a time stamp uses the same digest.
@@ -67,8 +82,8 @@ This file is a compact brief for AI assistants that write, review or explain cod
 - PNG, JPG and JPEG images can also carry an image digital signature hidden in the pixels and protected with a password (`ImageDigitalSignOptions`).
 - Archives (ZIP, TAR, 7Z, GZ, LZ): `Sign` and `Search` process every document inside; `SignResult` then lists one `DocumentResultSignature` per document.
 - CSV is signed only when the file type is set: `new Signature("data.csv", new LoadOptions(FileType.CSV))`. Opened by path alone, it is "not supported".
-- SVG and WMF are saved as PNG after signing, and CMX as TIFF. A signed XLT is saved with XLSX content under the .xlt name (known issue).
-- Not supported: DJVU (removed in 20.8) and PSD (removed in 20.5) throw `GroupDocsSignatureException` ("This file type is not supported"); CDR signing fails in 26.9 (known issue). A certificate signature on DOTM or RTF throws the same "not supported" error.
+- SVG and WMF are saved as PNG after signing, and CDR and CMX as TIFF. A signed XLT is saved with XLSX content under the .xlt name (known issue).
+- Not supported: DJVU (removed in 20.8) and PSD (removed in 20.5) throw `GroupDocsSignatureException` ("This file type is not supported"). A certificate signature on DOTM or RTF throws the same "not supported" error.
 - PFX certificate files open for verification and search only (`CertificateVerifyOptions`, `CertificateSearchOptions`).
 - `FileType.GetSupportedFileTypes()` lists the file types the library recognises, including some it cannot sign, such as PSD.
 
@@ -218,6 +233,7 @@ catch (GroupDocsSignatureException ex)
 - [SDK, Cloud or MCP?](https://docs.groupdocs.com/signature/net/sdk-cloud-mcp.md): choose between this .NET library, GroupDocs.Signature Cloud and the GroupDocs.Signature MCP server.
 - [Installation](https://docs.groupdocs.com/signature/net/installation.md): NuGet packages per framework and the .NET CLI command.
 - [System requirements](https://docs.groupdocs.com/signature/net/system-requirements.md): frameworks, operating systems and development environments.
+- [Platform known issues](https://docs.groupdocs.com/signature/net/platform-known-issues.md): PPTX digital signatures on .NET Framework, fonts on Linux and macOS.
 - [Supported document formats](https://docs.groupdocs.com/signature/net/supported-document-formats.md): the full format and signature-type table.
 - [Features overview](https://docs.groupdocs.com/signature/net/features-overview.md)
 - [Evaluation limitations and licensing](https://docs.groupdocs.com/signature/net/evaluation-limitations-and-licensing-of-groupdocs-signature.md): licence file, licence stream and metered licence.

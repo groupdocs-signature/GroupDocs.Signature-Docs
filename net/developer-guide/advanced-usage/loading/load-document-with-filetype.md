@@ -73,6 +73,18 @@ using (Stream stream = File.OpenRead(filePath))
 Console.WriteLine("\nSource document signed successfully.\nFile saved at " + outputFilePath);
 ```
 
+## File types added in version 26.12
+
+Starting with version 26.12, `FileType.XLTX` (Excel Open XML Template) is available. `FileType.FromExtension` and `DocumentInfo.FileType` return XLTX, CDR and CMX, and `FileType.GetSupportedFileTypes` lists them.
+
+```csharp
+foreach (string extension in new[] { ".xltx", ".cdr", ".cmx" })
+{
+    FileType fileType = FileType.FromExtension(extension);
+    Console.WriteLine($"{extension}: {fileType.FileFormat}");
+}
+```
+
 ## More resources
 ### GitHub Examples
 You may easily run the code above and see the feature in action in our GitHub examples:

@@ -112,10 +112,10 @@ public static void GetPreview()
 {
   using (var stream = File.OpenRead("sample.pdf"))
   {
-    using (Signature signature = new Signature("sample.pdf"))
+    using (Signature signature = new Signature(stream))
     {
-        // create preview options object
-        PreviewOptions previewOption = new PreviewOptions(GeneratePreview.CreatePageStream)
+        // create preview options object with both delegates
+        PreviewOptions previewOption = new PreviewOptions(CreatePageStream, ReleasePageStream)
         {
             PreviewFormat = PreviewOptions.PreviewFormats.JPEG,
         };
@@ -161,6 +161,27 @@ using (Signature signature = new Signature(filePath))
         PreviewFormat = PreviewOptions.PreviewFormats.JPEG
     };
     // generate preview
+    signature.GeneratePreview(previewOption);
+}
+```
+
+## Preview selected pages
+
+Starting with version 26.12, page numbers in `PreviewOptions.PageNumbers`, `PreviewPageData.PageNumber` and `PageInfo.PageNumber` start at 1, the same as `SignOptions.PageNumber`. Before, they were 0-based, so `PageNumbers = { 1 }` previewed the second page. A page number below 1 throws `ArgumentException`. The examples above name the first image `image-1.jpg`.
+
+`Width` and `Height` set the size of the preview images for every document format. When only one is set, the other follows the page proportions. `Resolution` must be greater than 0 unless `Width` or `Height` is set; otherwise `ArgumentException` is thrown.
+
+```csharp
+using (Signature signature = new Signature("sample.docx"))
+{
+    PreviewOptions previewOption = new PreviewOptions(CreatePageStream, ReleasePageStream)
+    {
+        PreviewFormat = PreviewOptions.PreviewFormats.JPEG,
+        // the first page; before version 26.12, the second
+        PageNumbers = new int[] { 1 },
+        // 400 pixels wide; the height follows the page proportions
+        Width = 400
+    };
     signature.GeneratePreview(previewOption);
 }
 ```

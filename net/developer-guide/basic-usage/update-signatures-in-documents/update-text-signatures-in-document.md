@@ -22,7 +22,7 @@ structuredData:
         - name: Load file which is belongs to various supported file types.
           text: Instantiate Signature object by passing file as a constructor parameter. You may provide either file path or file stream. 
         - name: Get list of text signatures
-          text: Instantiate BarcodeSearchOptions object and invoke method Search with it.
+          text: Instantiate TextSearchOptions object and invoke method Search with it.
         - name: Update found signature
           text: Select one of found signature and update it properties in desirable way.
         - name: Update document
@@ -76,6 +76,10 @@ using (Signature signature = new Signature("sampleSigned.pdf"))
     }
 }
 ```
+
+### PDF stamp signatures
+
+Starting with version 26.12, `Update` applies the new size to PDF stamp signatures (native text, image, barcode and QR code). The text of a PDF text stamp cannot be changed: `Update` returns `false` for it and logs a warning. To change the text, delete the signature and sign the document again.
 
 ### Advanced Usage Topics
 

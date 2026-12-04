@@ -20,7 +20,7 @@ SDK vs Cloud vs MCP decision guides: [net/sdk-cloud-mcp.md](net/sdk-cloud-mcp.md
 
 ## .NET target frameworks (canon)
 
-When documenting .NET install/runtime requirements, use: **net462** (.NET Framework 4.6.2 or later), **net6.0**, **net8.0**, **net10.0** (do not invent other TFMs). The .NET Standard 2.1 build was removed in 26.9.
+When documenting .NET install/runtime requirements, use: **net462** (.NET Framework 4.6.2 to 4.7.2), **net48** (.NET Framework 4.8 and 4.8.1, since 26.12), **net6.0**, **net8.0**, **net10.0** (do not invent other TFMs). The .NET Standard 2.1 build was removed in 26.9. Since 26.12 the .NET 6+ builds need no libgdiplus on Linux and macOS (fonts only).
 
 ## Product lines (do not confuse)
 

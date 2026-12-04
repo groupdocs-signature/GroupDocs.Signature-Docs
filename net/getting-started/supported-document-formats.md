@@ -61,6 +61,7 @@ Notes:
 - Form-field signatures (`FormFieldSignOptions`) work in PDF only.
 - For PNG and JPG/JPEG, Digital means an image digital signature hidden in the pixels and protected with a password (`ImageDigitalSignOptions`); certificate signatures are not supported for images.
 - CSV is signed only when the file type is set: `new LoadOptions(FileType.CSV)`.
-- SVG and WMF are saved as PNG after signing, and CMX as TIFF. A signed XLT is saved with XLSX content under the .xlt name (known issue).
-- CDR signing fails in version 26.9 (known issue). DJVU and PSD are no longer supported.
+- SVG and WMF are saved as PNG after signing, and CDR and CMX as TIFF (set `ImageSaveOptions.FileFormat` to choose another format). A signed XLT is saved with XLSX content under the .xlt name (known issue).
+- CDR files can be signed starting with version 26.12. DJVU and PSD are no longer supported.
+- On .NET Framework 4.8 and 4.6.2, PPTX digital signing has a temporary limitation with some certificate files; see [Platform known issues]({{< ref "signature/net/developer-guide/known-issues/platform-known-issues.md" >}}).
 - PFX certificate files can be opened only to verify or search them.

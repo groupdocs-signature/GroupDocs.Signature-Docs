@@ -60,9 +60,25 @@ using (Signature signature = new Signature("sample.png"))
         .Add(new ImageMetadataSignature(imgsMetadataId++, 123.456M))              // Decimal value
         .Add(new ImageMetadataSignature(imgsMetadataId++, 123.456F));             // Float value
 
-    // add these signatures to options
-    options.Signatures.AddRange(signatures);
-    signature.Sign("SampleSigned.png", options);
+    signature.Sign("SampleSigned.png", options);
+}
+```
+
+### Check which signatures were written
+
+Starting with version 26.12, image metadata signatures that the output format cannot hold are listed in `SignResult.Failed`, and the image is saved without them. JPEG and TIFF output keeps them, and so does a PNG image saved without save options. BMP and GIF output, and PNG written through `ImageSaveOptions`, do not.
+
+```csharp
+using (Signature signature = new Signature("sample.png"))
+{
+    MetadataSignOptions options = new MetadataSignOptions();
+    options.Add(new ImageMetadataSignature(41996, "John Smith"));
+    SignResult result = signature.Sign("signed.bmp", options,
+        new ImageSaveOptions { FileFormat = ImageSaveFileFormat.Bmp });
+    foreach (ImageMetadataSignature failed in result.Failed.OfType<ImageMetadataSignature>())
+    {
+        Console.WriteLine($"Not written: metadata signature {failed.Id}");
+    }
 }
 ```
 

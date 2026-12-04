@@ -73,12 +73,28 @@ Not every property of `DigitalVerifyOptions` applies to every document format. A
 | Property | PDF | Word Processing | Spreadsheet | Presentation |
 | --- | --- | --- | --- | --- |
 | `Certificate` (serial number and thumbprint) | yes | yes | yes | yes |
-| `SubjectName`, `IssuerName` | yes | yes | no | no |
+| `SubjectName`, `IssuerName` | yes | yes | yes | yes |
 | `SignDateTimeFrom`, `SignDateTimeTo` | yes | yes | yes | yes |
 | `Reason`, `Contact`, `Location` | yes | no | no | no |
 | `Comments` | no | yes | yes | yes |
 
-`SubjectName` and `IssuerName` match when the subject or issuer of the signing certificate contains the value, case-sensitive. They apply to PDF documents starting with GroupDocs.Signature for .NET 26.9; earlier versions ignored them there.
+`SubjectName` and `IssuerName` match when the subject or issuer of the signing certificate contains the value, case-sensitive. They apply to PDF documents starting with GroupDocs.Signature for .NET 26.9; earlier versions ignored them there. Starting with version 26.12, they also apply to spreadsheets and presentations.
+
+### Signatures that did not match
+
+Starting with version 26.12, for PDF documents [VerificationResult.Failed](https://reference.groupdocs.com/signature/net/groupdocs.signature.domain/verificationresult/) lists the signatures that were checked and did not match. The entries describe the signatures as search does: a digital signature has its signing time, validity and certificate.
+
+```csharp
+using (Signature signature = new Signature("signed.pdf"))
+{
+    DigitalVerifyOptions options = new DigitalVerifyOptions { SubjectName = "John Smith" };
+    VerificationResult result = signature.Verify(options);
+    foreach (BaseSignature failed in result.Failed)
+    {
+        Console.WriteLine($"Did not match: {failed.SignatureType} signature on page {failed.PageNumber}");
+    }
+}
+```
 
 ### Advanced Usage Topics
 

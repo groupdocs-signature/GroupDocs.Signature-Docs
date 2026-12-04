@@ -108,6 +108,10 @@ The two properties are independent: `AllowExpired` does not allow a certificate 
 * Digital signatures of images use no certificate and are not checked.
 * A certificate that cannot be read, for example because of a wrong password, gives its own error.
 
+### Signing time
+
+Starting with version 26.12, on .NET 6, .NET 8 and .NET 10 the PDF signing time is stored as local time with its time zone, as on .NET Framework, so PDF readers in every time zone show the correct time.
+
 ### Add Long-Term Validation (LTV) information for a signature
 
 What is Long-Term Validation (LTV) for Digital Signatures?

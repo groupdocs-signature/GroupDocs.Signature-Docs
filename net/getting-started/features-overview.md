@@ -63,6 +63,10 @@ Supported image formats for document preview are:
 * JPG;
 * BMP.
 
+## Platforms
+
+* Starting with version 26.12, GroupDocs.Signature for .NET ships a .NET Framework 4.8 build, and the .NET 6, .NET 8 and .NET 10 builds no longer need libgdiplus on Linux and macOS. See [System Requirements]({{< ref "signature/net/getting-started/system-requirements.md" >}}) and [Platform known issues]({{< ref "signature/net/developer-guide/known-issues/platform-known-issues.md" >}}).
+
 ## Security and privacy
 
 * GroupDocs.Signature runs on your own machine and never sends document content anywhere. See [Network access and data privacy]({{< ref "signature/net/getting-started/network-access-and-data-privacy.md" >}}).

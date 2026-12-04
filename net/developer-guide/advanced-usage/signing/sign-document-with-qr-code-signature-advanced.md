@@ -24,7 +24,7 @@ Here are the steps to add QR-code signature into document with GroupDocs.Signatu
 * Call [Sign](https://reference.groupdocs.com/signature/net/groupdocs.signature/signature/sign/) method of [Signature](https://reference.groupdocs.com/signature/net/groupdocs.signature/signature) class instance and pass [QrCodeSignOptions](https://reference.groupdocs.com/signature/net/groupdocs.signature.options/qrcodesignoptions) to it.
 * Analyze [SignResult](https://reference.groupdocs.com/signature/net/groupdocs.signature.domain/signresult) result to check newly created signatures if needed.  
 
-This example shows how to add Barcode signature to document. See [SignResult](https://reference.groupdocs.com/signature/net/groupdocs.signature.domain/signresult)
+This example shows how to add QR-code signature to document. See [SignResult](https://reference.groupdocs.com/signature/net/groupdocs.signature.domain/signresult)
 
 ```csharp
  using (Signature signature = new Signature("sample.docx"))
@@ -76,6 +76,34 @@ This example shows how to add Barcode signature to document. See [SignResult](
      }
  }
 ```
+
+## QR code text with non-Latin characters
+
+Starting with version 26.12, the `QrCodeSignOptions.TextEncoding` property sets how the text of QR and rectangular Micro QR codes is encoded:
+
+* `QrCodeTextEncoding.Auto` (default): the compact encoding. Text with a character that is neither Latin-1 nor Shift_JIS, such as an em dash, a euro sign or an emoji, is written as UTF-8 with an ECI header.
+* `QrCodeTextEncoding.Utf8`: text with any non-ASCII character is written as UTF-8 with an ECI header. Phone cameras and other readers read it more reliably, but the code can be larger.
+
+Micro QR codes cannot hold such text: signing throws `GroupDocsSignatureException`. Use `QrCodeTypes.QR` or `QrCodeTypes.RectMicroQR` instead.
+
+```csharp
+using (Signature signature = new Signature("sample.pdf"))
+{
+    // Cyrillic and Japanese text with a symbol
+    string text = "\u0418\u0432\u0430\u043D \u2116 7, \u6771\u4EAC";
+    QrCodeSignOptions options = new QrCodeSignOptions(text, QrCodeTypes.QR)
+    {
+        TextEncoding = QrCodeTextEncoding.Utf8,
+        Left = 100,
+        Top = 100,
+        Width = 200,
+        Height = 200
+    };
+    signature.Sign("signed.pdf", options);
+}
+```
+
+Starting with version 26.12, each QR code type has its own `TypeIndex`, 0 to 15, and `QrCodeTypes.RectMicroQR` has the name `RectMicroQR` (before, `GS1HanXin`). If you store `TypeIndex` values, store `TypeName` instead.
 
 ## More resources
 
