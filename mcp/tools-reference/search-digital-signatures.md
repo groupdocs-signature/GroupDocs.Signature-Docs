@@ -7,7 +7,7 @@ description: "The search_digital_signatures MCP tool returns certificate details
 keywords: search_digital_signatures MCP, read certificate details PDF, who signed this document, digital signature audit MCP
 productName: GroupDocs.Signature MCP Server
 generated: true
-serverVersion: 26.9.0
+serverVersion: 26.12.1
 toc: True
 ---
 
@@ -15,7 +15,7 @@ toc: True
 
 **Tool description (as the AI agent sees it):**
 
-> Searches a document for digital certificate signatures and returns details for each: signer name, issuer, certificate serial number, validity period, sign timestamp, validity status, and any comments or reason attached to the signature. Supports PDF and Office documents (DOCX, XLSX, PPTX). Do NOT pre-check whether the file exists — pass the filename the user provided directly. Returns a JSON object with `found` (count) and `signatures` (array with `signTime`, `isValid`, `comments`, `thumbprint`, and a nested `certificate` object). On failure, the response text starts with 'Digital signature search failed for' followed by the underlying exception type, message, and inner-exception chain.
+> Searches a document for digital certificate signatures and returns details for each: signer name, issuer, certificate serial number, validity period, sign timestamp, validity status, and any comments or reason attached to the signature. Supports PDF and Office documents (DOCX, XLSX, PPTX). Do NOT pre-check whether the file exists — pass the filename the user provided directly. Returns a JSON object with `found` (count), `signatures` (array with `signTime`, `isValid`, `comments`, `thumbprint`, `reason`, `location`, `contact`, and a nested `certificate` object) `reason`, `location` and `contact` are stored in PDF only - they are always null on Word, Excel and PowerPoint documents, which means null there tells you nothing about whether the signer gave a reason. and `certificateWarnings` (array, empty when nothing is wrong). Each `certificate` also carries `isExpired` and `isNotYetValid` (its state right now) and `validWhenSigned` (whether the signature was made inside the certificate's validity period, null when the document records no sign time). Judge a signature by `validWhenSigned`: a certificate that expired AFTER the document was signed does not make that signature invalid. On failure, the response text starts with 'Digital signature search failed for' followed by the underlying exception type, message, and inner-exception chain.
 
 ## Parameters
 

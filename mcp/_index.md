@@ -103,5 +103,6 @@ A PDF tool signs PDFs, one at a time, by hand. Choose this server when you need:
 
 * [Quick start]({{< ref "signature/mcp/getting-started/_index.md" >}}) · [Use cases]({{< ref "signature/mcp/use-cases/_index.md" >}}) · [Troubleshooting & FAQ]({{< ref "signature/mcp/troubleshooting-faq.md" >}})
 * GitHub: [server source](https://github.com/groupdocs-signature/GroupDocs.Signature.Mcp) · [installer](https://github.com/groupdocs/GroupDocs.Mcp.Installer) · [integration tests](https://github.com/groupdocs-signature/GroupDocs.Signature.Mcp.Tests)
-* [NuGet package](https://www.nuget.org/packages/GroupDocs.Signature.Mcp) · [Docker image](https://github.com/orgs/groupdocs-signature/packages/container/package/signature-net-mcp) · [MCP Registry](https://registry.modelcontextprotocol.io/v0/servers?search=io.github.groupdocs-signature/groupdocs-signature-mcp)
+* [Product page](https://products.groupdocs.com/signature/mcp/) · [NuGet package](https://www.nuget.org/packages/GroupDocs.Signature.Mcp) · [Docker image](https://github.com/orgs/groupdocs-signature/packages/container/package/signature-net-mcp) · [MCP Registry](https://registry.modelcontextprotocol.io/v0/servers?search=io.github.groupdocs-signature/groupdocs-signature-mcp)
+* [Other GroupDocs MCP servers](https://docs.groupdocs.com/total/mcp/servers/) — every server with its version, install command and links
 * Questions: [Signature forum](https://forum.groupdocs.com/c/signature/11)

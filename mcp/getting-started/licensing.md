@@ -114,8 +114,8 @@ Ask your agent *"what is the license status of the signature server?"*. The [`ge
   "licensed": true,
   "source": "metered-keys",
   "consumption": { "quantity": 1234.5678, "credit": 9642.0 },
-  "server": { "name": "GroupDocs.Signature.Mcp", "version": "26.9.0" },
-  "engine": { "name": "GroupDocs.Signature", "version": "26.6.0.0" }
+  "server": { "name": "GroupDocs.Signature.Mcp", "version": "26.12.1" },
+  "engine": { "name": "GroupDocs.Signature", "version": "26.12.0.0" }
 }
 ```
 

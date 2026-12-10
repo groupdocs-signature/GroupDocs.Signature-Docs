@@ -7,7 +7,7 @@ description: "The search_qr_codes MCP tool finds QR code signatures in a documen
 keywords: search_qr_codes MCP, read QR code from PDF AI, extract QR data document, QR code signature search
 productName: GroupDocs.Signature MCP Server
 generated: true
-serverVersion: 26.9.0
+serverVersion: 26.12.1
 toc: True
 ---
 
@@ -15,7 +15,7 @@ toc: True
 
 **Tool description (as the AI agent sees it):**
 
-> Searches a document for QR code signatures and returns each QR code's decoded text, page, position, and — when returnImage is true — the QR code graphic as a base64-encoded PNG. Supports PDF, DOCX, XLSX, PPTX, and 30+ more document formats. Optionally filters results to QR codes whose decoded text contains a specific string. Do NOT pre-check whether the file exists — pass the filename the user provided directly. Returns a JSON object with `found` (count) and `signatures` (array with `page`, `type`, `text`, position, dimensions, and optional `imageBase64`). On failure, the response text starts with 'QR code search failed for' followed by the underlying exception type, message, and inner-exception chain.
+> Searches a document for QR code signatures and returns each QR code's decoded text, page, position, and — when returnImage is true — the QR code graphic as a base64-encoded PNG. Supports PDF, DOCX, XLSX, PPTX, and 30+ more document formats. Optionally filters results to QR codes whose decoded text contains a specific string. Do NOT pre-check whether the file exists — pass the filename the user provided directly. Returns a JSON object with `found` (count) and `signatures` (array with `page`, `type`, `text`, position, dimensions, and optional `imageBase64`). `page` is 1-based, and `page: 0` means the signature sits outside the page body - in a header or a footer. On failure, the response text starts with 'QR code search failed for' followed by the underlying exception type, message, and inner-exception chain.
 
 ## Parameters
 

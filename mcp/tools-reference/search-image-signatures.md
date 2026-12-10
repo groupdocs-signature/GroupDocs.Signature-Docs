@@ -7,7 +7,7 @@ description: "The search_image_signatures MCP tool finds embedded image signatur
 keywords: search_image_signatures MCP, find logo stamp in PDF, image signature extraction, base64 PNG signature MCP
 productName: GroupDocs.Signature MCP Server
 generated: true
-serverVersion: 26.9.0
+serverVersion: 26.12.1
 toc: True
 ---
 
@@ -15,7 +15,7 @@ toc: True
 
 **Tool description (as the AI agent sees it):**
 
-> Searches a document for embedded image signatures (logo, stamp image, picture overlays) and returns each image's page, position, size, and content as a base64-encoded PNG ready for display. Supports PDF, DOCX, XLSX, PPTX, and 30+ more document formats. Do NOT pre-check whether the file exists — pass the filename the user provided directly. Returns a JSON object with `found` (count) and `signatures` (array with `index`, `page`, position, dimensions, `sizeBytes`, and `imageBase64`). On failure, the response text starts with 'Image signature search failed for' followed by the underlying exception type, message, and inner-exception chain.
+> Searches a document for embedded image signatures (logo, stamp image, picture overlays) and returns each image's page, position, size, and content as a base64-encoded PNG ready for display. Supports PDF, DOCX, XLSX, PPTX, and 30+ more document formats. Do NOT pre-check whether the file exists — pass the filename the user provided directly. Returns a JSON object with `found` (count) and `signatures` (array with `index`, `page`, position, dimensions, `sizeBytes`, and `imageBase64`). `page` is 1-based, and `page: 0` means the signature sits outside the page body - in a header or a footer. On failure, the response text starts with 'Image signature search failed for' followed by the underlying exception type, message, and inner-exception chain.
 
 ## Parameters
 

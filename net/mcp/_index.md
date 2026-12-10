@@ -15,7 +15,7 @@ Everything needed to **install and run** the GroupDocs.Signature MCP server on t
 
 | The .NET build at a glance | |
 |---|---|
-| Package | [`GroupDocs.Signature.Mcp`](https://www.nuget.org/packages/GroupDocs.Signature.Mcp) (current **26.9.0**) |
+| Package | [`GroupDocs.Signature.Mcp`](https://www.nuget.org/packages/GroupDocs.Signature.Mcp) (current **26.12.1**) |
 | One-command run | `dnx GroupDocs.Signature.Mcp --yes` |
 | Container images | `ghcr.io/groupdocs-signature/signature-net-mcp` · `groupdocs/signature-net-mcp` |
 | Prerequisites | [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0) for the NuGet channel, or Docker |

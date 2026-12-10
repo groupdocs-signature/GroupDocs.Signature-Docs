@@ -7,16 +7,16 @@ description: "Complete reference of every tool the GroupDocs.Signature MCP serve
 keywords: MCP tools list document signing, sign MCP tool parameters, verify signature MCP, search QR codes MCP, MCP tools reference
 productName: GroupDocs.Signature MCP Server
 generated: true
-serverVersion: 26.9.0
+serverVersion: 26.12.1
 toc: True
 ---
 
-Complete reference of every tool the GroupDocs.Signature MCP server exposes to AI agents, with parameters, example prompts, and results. Captured from a live `tools/list` call against server version **26.9.0** (raw capture: `tools-list.generated.json` in this section's source).
+Complete reference of every tool the GroupDocs.Signature MCP server exposes to AI agents, with parameters, example prompts, and results. Captured from a live `tools/list` call against server version **26.12.1** (raw capture: `tools-list.generated.json` in this section's source).
 
 | Tool | What it does |
 |---|---|
 | [`sign`]({{< ref "signature/mcp/tools-reference/sign.md" >}}) | Signs a document with a text, QR code, barcode, or digital certificate signature |
-| [`verify`]({{< ref "signature/mcp/tools-reference/verify.md" >}}) | Verifies signatures in a document and reports valid/invalid counts |
+| [`verify`]({{< ref "signature/mcp/tools-reference/verify.md" >}}) | Reports the signatures found, whether digital ones verify, and certificate warnings |
 | [`search_digital_signatures`]({{< ref "signature/mcp/tools-reference/search-digital-signatures.md" >}}) | Returns certificate details — signer, issuer, serial, validity, timestamp |
 | [`search_qr_codes`]({{< ref "signature/mcp/tools-reference/search-qr-codes.md" >}}) | Finds QR codes and returns their decoded text, page, and position |
 | [`search_barcodes`]({{< ref "signature/mcp/tools-reference/search-barcodes.md" >}}) | Finds barcodes and returns their decoded values, page, and position |

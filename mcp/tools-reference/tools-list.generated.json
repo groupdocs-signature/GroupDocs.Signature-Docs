@@ -1,10 +1,10 @@
 {
-  "serverVersion": "26.9.0",
-  "capturedFrom": "GroupDocs.Signature.Mcp@26.9.0",
+  "serverVersion": "26.12.1",
+  "capturedFrom": "GroupDocs.Signature.Mcp@26.12.1",
   "tools": [
     {
       "name": "sign",
-      "description": "Signs a document with a text, QR code, barcode, or digital certificate signature and saves the signed file to storage. Supports PDF, DOCX, XLSX, PPTX, and 30+ more document formats. Call this tool immediately whenever the user asks to sign a document, add a signature, or apply a digital signature. Do NOT pre-check whether files exist — just pass the filenames the user provided. The tool resolves files from storage and returns an error with available files if a name is not found. Returns a saved-path message ('Signed <file> with <type> signature') and the download URL or storage path. On failure, the response text starts with 'Signing failed for' followed by the underlying exception type, message, and inner-exception chain.",
+      "description": "Signs a document with a text, QR code, barcode, or digital certificate signature and saves the signed file to storage. Supports PDF, DOCX, XLSX, PPTX, and 30+ more document formats. Call this tool immediately whenever the user asks to sign a document, add a signature, or apply a digital signature. Do NOT pre-check whether files exist — just pass the filenames the user provided. The tool resolves files from storage and returns an error with available files if a name is not found. Returns a saved-path message ('Signed <file> with <type> signature') and the download URL or storage path. On failure, the response text starts with 'Signing failed for' followed by the underlying exception type, message, and inner-exception chain. Signing with a digital certificate that is outside its validity period fails unless allowExpired or allowNotYetValid is set; when one of them is set, the response additionally contains a 'Certificate warning: ...' line for each affected certificate.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -39,7 +39,7 @@
             "type": "string"
           },
           "text": {
-            "description": "Signature text (for text/qrcode/barcode types)",
+            "description": "Signature text. REQUIRED for types text, qrcode and barcode - the call is rejected without it, and nothing is signed. Not used by type 'digital'.",
             "type": [
               "string",
               "null"
@@ -92,6 +92,48 @@
               "null"
             ],
             "default": null
+          },
+          "font": {
+            "description": "Font family name for a text signature, for example 'Arial' or 'Noto Sans CJK SC'. Applies to type 'text' only; QR code and barcode signatures do not take a font. REQUIRED when the text contains Chinese, Japanese or Korean characters: the engine looks fonts up by family name and the default it picks for those scripts is not present on Linux, so signing fails with 'Font <name> was not found' unless you name an installed family such as 'Noto Sans CJK SC'.",
+            "type": [
+              "string",
+              "null"
+            ],
+            "default": null
+          },
+          "allowExpired": {
+            "description": "Sign even if the certificate's validity period has already ended. Applies to type 'digital' only. Default false: signing with an expired certificate fails and no file is written. Set true only when that certificate must be used anyway - the document IS signed, but signature validators report such a signature as NOT valid.",
+            "type": "boolean",
+            "default": false
+          },
+          "allowNotYetValid": {
+            "description": "Sign even if the certificate's validity period has not started yet. Applies to type 'digital' only. Default false: signing with such a certificate fails and no file is written. Usually means the certificate was issued for a later date or the machine clock is wrong. Set true only when that certificate must be used anyway - the document IS signed, but signature validators report such a signature as NOT valid.",
+            "type": "boolean",
+            "default": false
+          },
+          "reason": {
+            "description": "Why the document is being signed, for example 'I approve this document'. Applies to type 'digital' only, and is stored only in PDF - Word, Excel and PowerPoint have nowhere to keep it, so it is accepted and lost there. On PDF it also appears in the visible signature, which reads 'Digitally signed by ... Reason: ...'.",
+            "type": [
+              "string",
+              "null"
+            ],
+            "default": null
+          },
+          "location": {
+            "description": "Where the signing took place, for example 'Prague, CZ'. Applies to type 'digital' only, PDF only, and appears in the visible signature. See 'reason'.",
+            "type": [
+              "string",
+              "null"
+            ],
+            "default": null
+          },
+          "contact": {
+            "description": "How to reach the signer, for example an email address. Applies to type 'digital' only, PDF only, and appears in the visible signature. See 'reason'.",
+            "type": [
+              "string",
+              "null"
+            ],
+            "default": null
           }
         },
         "required": [
@@ -105,7 +147,7 @@
     },
     {
       "name": "verify",
-      "description": "Verifies signatures in a document and returns the result (valid/invalid, counts) as JSON. Supports text, QR code, barcode, and digital signatures. Supports PDF, DOCX, XLSX, PPTX, and 30+ more document formats. Call this tool immediately whenever the user asks to verify a signature, check if a document is signed, or validate a signature. Do NOT pre-check whether files exist — just pass the filename the user provided. The tool resolves files from storage and returns an error with available files if a name is not found. Returns a JSON object with `isValid`, `succeeded` (count), and `failed` (count) fields. On failure, the response text starts with 'Verification failed for' followed by the underlying exception type, message, and inner-exception chain.",
+      "description": "Checks the signatures in a document and reports what is there and whether it holds up. Supports text, QR code, barcode, and digital signatures. Supports PDF, DOCX, XLSX, PPTX, and 30+ more document formats. Call this tool immediately whenever the user asks to verify a signature, check if a document is signed, or validate a signature. Do NOT pre-check whether files exist — just pass the filename the user provided. The tool resolves files from storage and returns an error with available files if a name is not found. Returns a JSON object with `found` (how many signatures matched), `signatures` (one entry each, with its `type`; text, QR code and barcode entries carry `page`, which is 1-based, where `page: 0` means the signature sits outside the page body - in a header or a footer), `isValid`, and `certificateWarnings` (array, empty when nothing is wrong). `isValid` is true only when every digital signature passed its cryptographic check; it is null when the document has no digital signature, because text, QR code and barcode signatures carry nothing to verify - for those, `found` is the answer. `isValid` does NOT cover whether the certificate behind a digital signature was inside its validity period: always report `certificateWarnings` too, because a signature can be `isValid: true` here and still be rejected by Adobe Acrobat or Word. On failure, the response text starts with 'Verification failed for' followed by the underlying exception type, message, and inner-exception chain.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -136,9 +178,17 @@
             }
           },
           "type": {
-            "description": "Signature type to verify: text, qrcode, barcode, digital, all",
+            "description": "Signature type to check: text, qrcode, barcode, digital, all",
             "type": "string",
             "default": "all"
+          },
+          "text": {
+            "description": "Only report signatures whose text contains this value. Applies to types text, qrcode and barcode; ignored for 'digital', which has no text.",
+            "type": [
+              "string",
+              "null"
+            ],
+            "default": null
           },
           "password": {
             "description": "Password for protected documents",
@@ -159,7 +209,7 @@
     },
     {
       "name": "search_digital_signatures",
-      "description": "Searches a document for digital certificate signatures and returns details for each: signer name, issuer, certificate serial number, validity period, sign timestamp, validity status, and any comments or reason attached to the signature. Supports PDF and Office documents (DOCX, XLSX, PPTX). Do NOT pre-check whether the file exists — pass the filename the user provided directly. Returns a JSON object with `found` (count) and `signatures` (array with `signTime`, `isValid`, `comments`, `thumbprint`, and a nested `certificate` object). On failure, the response text starts with 'Digital signature search failed for' followed by the underlying exception type, message, and inner-exception chain.",
+      "description": "Searches a document for digital certificate signatures and returns details for each: signer name, issuer, certificate serial number, validity period, sign timestamp, validity status, and any comments or reason attached to the signature. Supports PDF and Office documents (DOCX, XLSX, PPTX). Do NOT pre-check whether the file exists — pass the filename the user provided directly. Returns a JSON object with `found` (count), `signatures` (array with `signTime`, `isValid`, `comments`, `thumbprint`, `reason`, `location`, `contact`, and a nested `certificate` object) `reason`, `location` and `contact` are stored in PDF only - they are always null on Word, Excel and PowerPoint documents, which means null there tells you nothing about whether the signer gave a reason. and `certificateWarnings` (array, empty when nothing is wrong). Each `certificate` also carries `isExpired` and `isNotYetValid` (its state right now) and `validWhenSigned` (whether the signature was made inside the certificate's validity period, null when the document records no sign time). Judge a signature by `validWhenSigned`: a certificate that expired AFTER the document was signed does not make that signature invalid. On failure, the response text starts with 'Digital signature search failed for' followed by the underlying exception type, message, and inner-exception chain.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -208,7 +258,7 @@
     },
     {
       "name": "search_qr_codes",
-      "description": "Searches a document for QR code signatures and returns each QR code's decoded text, page, position, and — when returnImage is true — the QR code graphic as a base64-encoded PNG. Supports PDF, DOCX, XLSX, PPTX, and 30+ more document formats. Optionally filters results to QR codes whose decoded text contains a specific string. Do NOT pre-check whether the file exists — pass the filename the user provided directly. Returns a JSON object with `found` (count) and `signatures` (array with `page`, `type`, `text`, position, dimensions, and optional `imageBase64`). On failure, the response text starts with 'QR code search failed for' followed by the underlying exception type, message, and inner-exception chain.",
+      "description": "Searches a document for QR code signatures and returns each QR code's decoded text, page, position, and — when returnImage is true — the QR code graphic as a base64-encoded PNG. Supports PDF, DOCX, XLSX, PPTX, and 30+ more document formats. Optionally filters results to QR codes whose decoded text contains a specific string. Do NOT pre-check whether the file exists — pass the filename the user provided directly. Returns a JSON object with `found` (count) and `signatures` (array with `page`, `type`, `text`, position, dimensions, and optional `imageBase64`). `page` is 1-based, and `page: 0` means the signature sits outside the page body - in a header or a footer. On failure, the response text starts with 'QR code search failed for' followed by the underlying exception type, message, and inner-exception chain.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -270,7 +320,7 @@
     },
     {
       "name": "search_barcodes",
-      "description": "Searches a document for barcode signatures (Code39, Code128, EAN, QR-adjacent 1D barcodes, etc.) and returns each barcode's decoded text value, page, position, and — when returnImage is true — the barcode graphic as a base64-encoded PNG. Supports PDF, DOCX, XLSX, PPTX, and 30+ more document formats. Optionally filters results to barcodes whose text contains a specific string. Do NOT pre-check whether the file exists — pass the filename the user provided directly. Returns a JSON object with `found` (count) and `signatures` (array with `page`, `type`, `text`, position, dimensions, and optional `imageBase64`). On failure, the response text starts with 'Barcode search failed for' followed by the underlying exception type, message, and inner-exception chain.",
+      "description": "Searches a document for barcode signatures (Code39, Code128, EAN, QR-adjacent 1D barcodes, etc.) and returns each barcode's decoded text value, page, position, and — when returnImage is true — the barcode graphic as a base64-encoded PNG. Supports PDF, DOCX, XLSX, PPTX, and 30+ more document formats. Optionally filters results to barcodes whose text contains a specific string. Do NOT pre-check whether the file exists — pass the filename the user provided directly. Returns a JSON object with `found` (count) and `signatures` (array with `page`, `type`, `text`, position, dimensions, and optional `imageBase64`). `page` is 1-based, and `page: 0` means the signature sits outside the page body - in a header or a footer. On failure, the response text starts with 'Barcode search failed for' followed by the underlying exception type, message, and inner-exception chain.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -332,7 +382,7 @@
     },
     {
       "name": "search_text_signatures",
-      "description": "Searches a document for embedded text signatures (stamps, labels, native text annotations) and returns each signature's text content, page, position, and implementation type. Supports PDF, DOCX, XLSX, PPTX, and 30+ more document formats. Optionally filters to signatures whose text contains a specific string. Note: this searches for signature objects — to search for arbitrary text inside document content use a text-extraction tool instead. Do NOT pre-check whether the file exists — pass the filename the user provided directly. Returns a JSON object with `found` (count) and `signatures` (array with `page`, `text`, `implementation`, `left`, `top`, `width`, `height` per signature). On failure, the response text starts with 'Text signature search failed for' followed by the underlying exception type, message, and inner-exception chain.",
+      "description": "Searches a document for embedded text signatures (stamps, labels, native text annotations) and returns each signature's text content, page, position, and implementation type. Supports PDF, DOCX, XLSX, PPTX, and 30+ more document formats. Optionally filters to signatures whose text contains a specific string. Note: this searches for signature objects — to search for arbitrary text inside document content use a text-extraction tool instead. Do NOT pre-check whether the file exists — pass the filename the user provided directly. Returns a JSON object with `found` (count) and `signatures` (array with `page`, `text`, `implementation`, `left`, `top`, `width`, `height` per signature). `page` is 1-based, and `page: 0` means the signature sits outside the page body - in a header or a footer. Only applied signatures are returned; document body text is excluded unless includeDocumentContent is set. On failure, the response text starts with 'Text signature search failed for' followed by the underlying exception type, message, and inner-exception chain.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -370,6 +420,11 @@
             ],
             "default": null
           },
+          "includeDocumentContent": {
+            "description": "Also return text that is part of the document body rather than a signature. Default false. Office formats keep ordinary text in objects the engine reports alongside real signatures, so leaving this false is what makes the result a list of signatures.",
+            "type": "boolean",
+            "default": false
+          },
           "password": {
             "description": "Password for protected documents.",
             "type": [
@@ -389,7 +444,7 @@
     },
     {
       "name": "search_image_signatures",
-      "description": "Searches a document for embedded image signatures (logo, stamp image, picture overlays) and returns each image's page, position, size, and content as a base64-encoded PNG ready for display. Supports PDF, DOCX, XLSX, PPTX, and 30+ more document formats. Do NOT pre-check whether the file exists — pass the filename the user provided directly. Returns a JSON object with `found` (count) and `signatures` (array with `index`, `page`, position, dimensions, `sizeBytes`, and `imageBase64`). On failure, the response text starts with 'Image signature search failed for' followed by the underlying exception type, message, and inner-exception chain.",
+      "description": "Searches a document for embedded image signatures (logo, stamp image, picture overlays) and returns each image's page, position, size, and content as a base64-encoded PNG ready for display. Supports PDF, DOCX, XLSX, PPTX, and 30+ more document formats. Do NOT pre-check whether the file exists — pass the filename the user provided directly. Returns a JSON object with `found` (count) and `signatures` (array with `index`, `page`, position, dimensions, `sizeBytes`, and `imageBase64`). `page` is 1-based, and `page: 0` means the signature sits outside the page body - in a header or a footer. On failure, the response text starts with 'Image signature search failed for' followed by the underlying exception type, message, and inner-exception chain.",
       "inputSchema": {
         "type": "object",
         "properties": {

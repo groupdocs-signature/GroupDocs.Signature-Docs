@@ -32,7 +32,7 @@ The commands and config snippets on this page are for the **.NET** build of the 
 
 > Verify the signatures on contract_signed.pdf.
 
-[`verify`]({{< ref "signature/mcp/tools-reference/verify.md" >}}) with `type: "all"` returns `isValid` with `succeeded` and `failed` counts in one call. It does not say who signed or with which certificate — that is the next call.
+[`verify`]({{< ref "signature/mcp/tools-reference/verify.md" >}}) with `type: "all"` returns `found`, the `signatures` it found, `isValid` (true only when every digital signature verifies; `null` when there is none) and `certificateWarnings` in one call. Report the warnings too: `isValid` does not cover the certificate's validity period. It does not say who signed or with which certificate — that is the next call.
 
 ## The answer that stands up
 
