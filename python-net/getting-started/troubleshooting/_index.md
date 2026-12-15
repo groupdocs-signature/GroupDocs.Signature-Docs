@@ -3,7 +3,7 @@ id: troubleshooting
 url: signature/python-net/getting-started/troubleshooting
 title: Troubleshooting
 weight: 9
-description: "Common issues you may face while signing documents with GroupDocs.Signature for Python via .NET, and how to solve them: ICU, libgdiplus, fonts, evaluation limits, licensing, and installation."
+description: "Common issues you may face while signing documents with GroupDocs.Signature for Python via .NET, and how to solve them: ICU, fonts, libgdiplus in older versions, evaluation limits, licensing, and installation."
 keywords: GroupDocs.Signature, troubleshooting, known issues, errors, ICU, libgdiplus, Gdip, fonts, Times New Roman, ttf-mscorefonts-installer, evaluation, license, pip, docker
 productName: GroupDocs.Signature for Python via .NET
 hideChildren: False
@@ -15,16 +15,9 @@ This page describes issues you may face while signing documents with GroupDocs.S
 
 **The Python process ends abruptly with "Couldn't find a valid ICU package"** (Linux): the .NET runtime bundled in the wheel cannot start without ICU. Install it (`sudo apt-get install -y libicu-dev` on Debian and Ubuntu); any ICU version your distribution ships works. Do not set `DOTNET_SYSTEM_GLOBALIZATION_INVARIANT=1` to work around it.
 
-**"The type initializer for 'Gdip' threw an exception"**: `libgdiplus` is missing. Install `libgdiplus` on Linux or `mono-libgdiplus` on macOS (`brew install mono-libgdiplus`). It is needed for:
+**"The type initializer for 'Gdip' threw an exception"**: the installed version is older than 26.12. Since 26.12 the library draws signatures with its own graphics engine and needs no `libgdiplus`; upgrade with `pip install --upgrade groupdocs-signature-net`. Versions up to 26.10 need `libgdiplus` on Linux, or `mono-libgdiplus` on macOS, for stamps, text rendered as an image, borders and transparency, PowerPoint and image files, and previews.
 
-- stamp signatures and text signatures rendered as an image, in any format;
-- barcode, QR code, and image signatures that set a border or transparency;
-- every signature on PowerPoint and image (PNG, JPG, WEBP) files;
-- text and stamp signature previews.
-
-Text, barcode, QR code, image, and digital signatures on PDF and Office documents work without it.
-
-**"Font Times New Roman was not found" or "Font Arial was not found"** (Linux): PDF text and digital signatures use these fonts by default. Install the Microsoft core fonts (`ttf-mscorefonts-installer`) and run `fc-cache -f`, or set the signature's font to a font that is installed. Metric-compatible substitutes such as Liberation are not picked up. [How to Sign PDFs in a Linux Container]({{< ref "signature/python-net/use-cases/signing-documents-linux-container-fonts.md" >}}) covers fonts in depth.
+**"Font <name> was not found"** (Linux): no installed font has the family the signature names. Install the package that holds it (`ttf-mscorefonts-installer` for Verdana and the other Microsoft families) and run `fc-cache -f`, or set the signature's font to a font that is installed. Times New Roman, Arial and Courier New, the default fonts among them, are drawn in the Liberation fonts or in DejaVu when they are missing; up to 26.10 they raised "Font Times New Roman was not found" or "Font Arial was not found" instead. **"Font SimSun was not found"** means East Asian text whose font is not a CJK family: install one, such as `fonts-noto-cjk`, and set the signature's font to it (`Noto Sans CJK JP`). [How to Sign PDFs in a Linux Container]({{< ref "signature/python-net/use-cases/signing-documents-linux-container-fonts.md" >}}) covers fonts in depth.
 
 **"Package 'ttf-mscorefonts-installer' has no installation candidate"**: the package is not in the default repositories. Enable the `contrib` component on Debian, or `multiverse` on Ubuntu (`sudo add-apt-repository -y multiverse`), and accept the license agreement first. The exact commands are in [System Requirements]({{< ref "signature/python-net/getting-started/system-requirements.md" >}}).
 
@@ -62,7 +55,7 @@ See [Running in Docker]({{< ref "signature/python-net/getting-started/running-in
 
 ## Related articles
 
-- [System requirements]({{< ref "signature/python-net/getting-started/system-requirements.md" >}}): supported systems, pip, and the Linux and macOS packages (ICU, fontconfig, `libgdiplus`, Microsoft core fonts).
+- [System requirements]({{< ref "signature/python-net/getting-started/system-requirements.md" >}}): supported systems, pip, and the Linux packages (ICU, fontconfig, and the optional Microsoft core fonts).
 - [Evaluation limitations and licensing]({{< ref "signature/python-net/getting-started/evaluation-limitations-and-licensing.md" >}}): trial limits and every way to apply a license.
 - [Running in Docker]({{< ref "signature/python-net/getting-started/running-in-docker.md" >}}): a minimal image that signs a PDF.
 - [Technical Support]({{< ref "signature/python-net/technical-support.md" >}}): ask on the forum when your issue is not listed here.

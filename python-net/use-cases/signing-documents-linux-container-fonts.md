@@ -3,7 +3,7 @@ id: signing-documents-linux-container-fonts
 url: /signature/python-net/use-cases/signing-documents-linux-container-fonts/
 title: How to Sign PDFs in a Linux Container with Python - 4 Practical Tutorials
 weight: 1
-description: "Four tutorials for signing PDFs from Python inside a Linux container with GroupDocs.Signature: provisioning fonts and .NET dependencies, probing families, signing Latin and CJK text, and verifying the result."
+description: "Four tutorials for signing PDFs from Python inside a Linux container with GroupDocs.Signature: provisioning .NET dependencies and fonts, probing families, signing Latin and CJK text, and verifying the result."
 keywords: linux, sign, documents, pdf, docker, fonts, groupdocs signature, python via net, container, tutorial
 productName: GroupDocs.Signature for Python via .NET
 structuredData:
@@ -19,7 +19,7 @@ draft: false
 
 ## Getting Started
 
-Container font provisioning is a GroupDocs.Signature requirement for Python via .NET that decides whether a text signature can be applied inside a Linux image at all. A PDF text signature needs the font family it names, and the library does not substitute a missing family: it raises `Font <name> was not found`, and no document is written. Clearing the font does not help, because the library then requests its own default - PDF text and digital signatures default to Times New Roman and Arial - and fails the same way when those are missing.
+Container font provisioning decides which text signatures GroupDocs.Signature for Python via .NET can apply inside a Linux image, and how they look. Text and digital signatures default to Times New Roman and Arial. When those are missing, the library draws them, and Courier New, in an installed font instead: the Liberation fonts when `fonts-liberation` is installed, otherwise DejaVu. Any other family it cannot find raises `Font <name> was not found`, and no document is written. So does East Asian text whose font is not a CJK family: with the default font it raises `Font SimSun was not found`, even when a CJK font is installed.
 
 These four tutorials build the working version in the order a real deployment hits the problems: get the image to run the binding at all, find out which fonts exist, sign with a family that resolves, and verify the result. Every Python example on this page is a complete script.
 
@@ -30,14 +30,14 @@ By the end you will know which two dependency layers a Python signing image need
 ## Prerequisites
 
 - Python 3.6 or newer for the examples (the wheel itself supports 3.5 to 3.14); the images on this page use `python:3.11-slim`
-- `groupdocs-signature-net==26.10.0`, whose Linux wheel needs an x86-64 distribution with glibc 2.27 or newer
+- `groupdocs-signature-net==26.12.0`, whose Linux wheel needs an x86-64 distribution with glibc 2.27 or newer
 - Docker, to build the two images this page compares
 
 ## Understanding the Problem
 
 ### Why Native Solutions Fall Short
 
-There is no native option here. The document is a PDF, the signature is text rendered into it, and the rendering needs a font family the platform can resolve. A slim Python image is missing pieces at two levels. Without ICU the embedded .NET runtime cannot start: `import` succeeds, and the first call aborts the Python process with "Couldn't find a valid ICU package". Without the fonts a signature names, signing raises `GroupDocsSignatureException` with `Font Times New Roman was not found`. Neither message says "install this package".
+There is no native option here. The document is a PDF, the signature is text rendered into it, and the rendering needs a font family the platform can resolve. A slim Python image is missing pieces at two levels. Without ICU the embedded .NET runtime cannot start: `import` succeeds, and the first call aborts the Python process with "Couldn't find a valid ICU package". Without a font for the family a signature names, signing raises `GroupDocsSignatureException` with `Font <name> was not found`. Neither message says "install this package". Up to 26.10 that included the defaults: a PDF text signature failed with `Font Times New Roman was not found` in any image without the Microsoft core fonts.
 
 ### How GroupDocs.Signature Solves This
 
@@ -51,21 +51,21 @@ Which layers a Python signing container needs, and in what order.
 
 ### Step 1: .NET dependencies
 
-The wheel bundles its own .NET runtime, which needs the distribution's ICU (`libicu-dev`, any version) and `libfontconfig1`. `libgdiplus` is needed for stamp signatures and text-as-image signatures, for barcode, QR code and image signatures with a border or transparency, for any signature on PowerPoint and image files, and for text and stamp signature previews; other text, barcode, QR code, image and digital signatures on PDF documents work without it.
+The wheel bundles its own .NET runtime, which needs the distribution's ICU (`libicu-dev`, any version) and `libfontconfig1`. In Debian images, `libfontconfig1` also brings the DejaVu fonts.
 
 ```dockerfile
 RUN apt-get update \
-    && apt-get install -y libicu-dev libfontconfig1 libgdiplus \
+    && apt-get install -y libicu-dev libfontconfig1 \
     && rm -rf /var/lib/apt/lists/*
 ```
 
-No `libssl1.1` and no Debian snapshot repository are needed. Versions up to 26.1 required both; 26.10 runs on the ICU and OpenSSL the distribution ships.
+No `libgdiplus` is needed: since 26.12 the library draws signatures with its own graphics engine. 26.10 needed it for stamps, text-as-image signatures, borders and transparency, PowerPoint and image files, and previews. No `libssl1.1` and no Debian snapshot repository are needed either. Versions up to 26.1 required both; 26.10 and later run on the ICU and OpenSSL the distribution ships.
 
 ### Step 2: fonts
 
-PDF text and digital signatures use Times New Roman and Arial by default, so the font layer installs the Microsoft core fonts. The package lives in Debian's `contrib` component and asks you to accept a license, so the layer enables the component and pre-accepts the license first - the same commands as on the [System Requirements](/signature/python-net/system-requirements/) page. Metric-compatible substitutes such as `fonts-liberation` are not picked up in place of Times New Roman and Arial, so they do not replace this layer.
+Text and digital signatures use Times New Roman and Arial by default. Without this layer they are drawn in DejaVu Serif and DejaVu Sans, or in Liberation Serif and Liberation Sans if `fonts-liberation` is installed, which have the same metrics. Install the Microsoft core fonts when a signature made in the container must use the same fonts as one made on Windows, or when your signatures name other Microsoft families, such as Verdana. The package lives in Debian's `contrib` component and asks you to accept a license, so the layer enables the component and pre-accepts the license first - the same commands as on the [System Requirements](/signature/python-net/system-requirements/) page.
 
-The font layer is separate on purpose, so it can be commented out to reproduce the failure:
+The font layer is separate on purpose, so it can be commented out to compare the results:
 
 ```dockerfile
 RUN sed -i '/^Components:/s/main/main contrib/' /etc/apt/sources.list.d/debian.sources \
@@ -80,7 +80,7 @@ Add a CJK font package, such as `fonts-noto-cjk`, to the same layer if you sign 
 
 ### Common Issues and Solutions
 
-If the process dies on its first call with "Couldn't find a valid ICU package", the ICU layer is missing; do not work around it with `DOTNET_SYSTEM_GLOBALIZATION_INVARIANT=1`. If signing raises `Font Times New Roman was not found` or `Font Arial was not found`, it is fonts. If it raises "The type initializer for 'Gdip' threw an exception", the feature you use needs `libgdiplus`. Keeping the layers separate is what makes that distinction quick.
+If the process dies on its first call with "Couldn't find a valid ICU package", the ICU layer is missing; do not work around it with `DOTNET_SYSTEM_GLOBALIZATION_INVARIANT=1`. If signing raises `Font <name> was not found`, it is fonts: install the package that holds the family, or name a family that is installed. `Font SimSun was not found` means East Asian text without a CJK family (see Tutorial 3). If it raises "The type initializer for 'Gdip' threw an exception", the installed version is older than 26.12: upgrade, or install `libgdiplus`. Keeping the layers separate is what makes that distinction quick.
 
 ## Tutorial 2: Find out what the image actually has
 
@@ -201,7 +201,7 @@ Binary file (PDF, 123 KB)
 {{< /tab >}}
 {{< /tabs >}}
 
-`font.size` takes an int or a float. Version 26.1 rejected an int with `numeric argument expected, got 'int'`, and since the error appeared inside the probe, every candidate looked unusable; 26.10 accepts both.
+`font.size` takes an int or a float. Version 26.1 rejected an int with `numeric argument expected, got 'int'`, and since the error appeared inside the probe, every candidate looked unusable; 26.10 and later accept both.
 
 ### Step 2: Loop the probe
 
@@ -213,7 +213,7 @@ def resolve_family(source_path, candidates):
     return None
 ```
 
-The probe answers whether the library can find a family, not whether the family covers your script. That is why the CJK candidate list below contains CJK families only.
+The probe answers whether the library can draw a family, not whether the family is installed or covers your script. Since 26.12 it reports Times New Roman, Arial and Courier New as usable in any image with a font, because the library draws them in a fallback font when they are missing; put the family you need first. East Asian text needs a CJK family named explicitly, which is why the CJK candidate list below contains CJK families only. In Debian, `fonts-noto-cjk` provides `Noto Sans CJK JP`.
 
 ### Step 3: Sign what resolved
 
@@ -350,18 +350,18 @@ The example uses the default exact match. Without a license, verification finds 
 
 ### Do I need every font package, or just one?
 
-For text and digital signatures that keep the default fonts, the Microsoft core fonts are the requirement: the defaults are Times New Roman and Arial, and metric-compatible substitutes are not picked up in their place. If you set `SignatureFont.family_name` to another installed family, that family is enough for the text it covers. Add a CJK font package only if you sign East Asian text. `libfontconfig1` is not optional in any combination.
+Since 26.12, none is required for Latin text with the default fonts: the library draws Times New Roman and Arial in the Liberation fonts or in DejaVu when they are missing. Install the Microsoft core fonts for the real Times New Roman and Arial, or for other Microsoft families your signatures name. If you set `SignatureFont.family_name` to another installed family, that family is enough for the text it covers. Add a CJK font package, and name its family, only if you sign East Asian text. `libfontconfig1` is not optional in any combination.
 
 ## Frequently Asked Questions
 
 **Is Signature for Python actually supported on Linux?**
-Yes. `groupdocs-signature-net` 26.10 ships a `manylinux_2_27_x86_64` wheel for any x86-64 distribution with glibc 2.27 or newer, with ICU and fontconfig installed. See [System Requirements](/signature/python-net/system-requirements/) for the full list.
+Yes. `groupdocs-signature-net` 26.12 ships a `manylinux_2_27_x86_64` wheel for any x86-64 distribution with glibc 2.27 or newer, with ICU and fontconfig installed. See [System Requirements](/signature/python-net/system-requirements/) for the full list.
 
 **Why does every font fail when I know the fonts are installed?**
-Check the names first: the library finds a font by the names it declares, not by its file name, so `times` fails where `Times New Roman` works. Then check that `fontconfig` is installed. The 26.1 trap of an int in `SignatureFont.size` is gone: 26.10 accepts it.
+Check the names first: the library finds a font by the names it declares, not by its file name, so on Windows `times` fails where `Times New Roman` works. Then check that `fontconfig` is installed. The 26.1 trap of an int in `SignatureFont.size` is gone: 26.10 and later accept it.
 
 **Can I skip the .NET dependency layer on a different base image?**
-Only if the image already provides ICU and fontconfig. No OpenSSL 1.1 is needed: 26.10 runs on the OpenSSL the distribution ships, so the old pinned Debian snapshot is not needed either.
+Only if the image already provides ICU and fontconfig. No OpenSSL 1.1 is needed: 26.10 and later run on the OpenSSL the distribution ships, so the old pinned Debian snapshot is not needed either.
 
 ## Summary and Next Steps
 

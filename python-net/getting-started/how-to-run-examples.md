@@ -195,7 +195,7 @@ Examples that sign or change a document write the result into the same folder as
 
 ## Run with Docker
 
-The repository includes a `Dockerfile` based on `python:3.13-slim`. It installs the system packages the library needs on Linux (ICU, fontconfig, `libgdiplus` and the Microsoft core fonts) and every Python dependency, then runs the full suite. Use it when you want a clean, reproducible Linux environment without touching your host machine:
+The repository includes a `Dockerfile` based on `python:3.13-slim`. It installs the system packages the library needs on Linux (ICU and fontconfig), the Microsoft core fonts, so the outputs use the same fonts as on Windows, and every Python dependency, then runs the full suite. Use it when you want a clean, reproducible Linux environment without touching your host machine:
 
 ```bash
 docker build -t groupdocs-signature-examples .
@@ -213,8 +213,8 @@ Every push triggers `.github/workflows/run-examples.yml`, which installs the sam
 
 ## Troubleshooting
 
-- **"The type initializer for 'Gdip' threw an exception"** on Linux or macOS: install `libgdiplus` (Linux) or `mono-libgdiplus` (macOS). Stamp signatures, text rendered as an image, barcode, QR code and image signatures with a border or transparency, signatures on PowerPoint and image files, and signature previews need it. See [System Requirements]({{< ref "signature/python-net/getting-started/system-requirements.md" >}}).
-- **"Font Times New Roman was not found"** or **"Font Arial was not found"** on Linux: install the Microsoft core fonts (`ttf-mscorefonts-installer`).
+- **"The type initializer for 'Gdip' threw an exception"** on Linux or macOS: the installed version is older than 26.12, which needs no `libgdiplus`. Upgrade with `pip install --upgrade groupdocs-signature-net`.
+- **"Font <name> was not found"** on Linux: no installed font has that family. Install the Microsoft core fonts (`ttf-mscorefonts-installer`) for Verdana and the other Microsoft families; Times New Roman and Arial are drawn in an installed font when they are missing. For East Asian text ("Font SimSun was not found"), install a CJK font such as `fonts-noto-cjk` and name its family.
 - **"Couldn't find a valid ICU package"**, with the Python process ending abruptly: install ICU (`libicu-dev` on Debian and Ubuntu).
 - **"The number of pages cannot exceed 2 in a trial version"**, or searches that report an evaluation notice instead of the signature's text: you are running unlicensed. Set `GROUPDOCS_LIC_PATH` to a valid license file and re-run. See [Licensing]({{< ref "signature/python-net/getting-started/evaluation-limitations-and-licensing.md" >}}).
 - **Anything else**: see [Troubleshooting]({{< ref "signature/python-net/getting-started/troubleshooting/_index.md" >}}), post on the [free support forum](https://forum.groupdocs.com/c/signature), or visit the [Technical Support]({{< ref "signature/python-net/technical-support" >}}) page.

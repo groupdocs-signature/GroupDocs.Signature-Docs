@@ -5,7 +5,7 @@ title: System Requirements
 linkTitle: System Requirements
 weight: 4
 description: "System requirements for GroupDocs.Signature for Python via .NET — supported operating systems, Python versions, pip, and the Linux and macOS packages it needs."
-keywords: GroupDocs.Signature for Python via .NET, system requirements, Windows, Linux, macOS, Python 3.5, Python 3.14, glibc, ICU, fontconfig, libgdiplus, fonts
+keywords: GroupDocs.Signature for Python via .NET, system requirements, Windows, Linux, macOS, Python 3.5, Python 3.14, glibc, ICU, fontconfig, fonts
 productName: GroupDocs.Signature for Python via .NET
 hideChildren: false
 toc: true
@@ -53,37 +53,40 @@ The library is distributed on [PyPI](https://pypi.org/project/groupdocs-signatur
 
 ### Linux
 
-Install **ICU**, **fontconfig**, **`libgdiplus`** and the **Microsoft core fonts**:
+Install **ICU** and **fontconfig**:
+
+```bash
+sudo apt-get update
+sudo apt-get install -y libicu-dev libfontconfig1
+```
+
+Optionally, install the **Microsoft core fonts**, which hold the default fonts of text and digital signatures:
 
 ```bash
 # Debian: enable the contrib component first (ttf-mscorefonts-installer lives there)
 sudo sed -i '/^Components:/s/main/main contrib/' /etc/apt/sources.list.d/debian.sources
 echo ttf-mscorefonts-installer msttcorefonts/accepted-mscorefonts-eula select true | sudo debconf-set-selections
 sudo apt-get update
-sudo apt-get install -y libicu-dev libfontconfig1 libgdiplus ttf-mscorefonts-installer fontconfig
+sudo apt-get install -y ttf-mscorefonts-installer fontconfig
 sudo fc-cache -f
 
-# Ubuntu: the same packages; ttf-mscorefonts-installer is in multiverse
+# Ubuntu: ttf-mscorefonts-installer is in multiverse
 sudo add-apt-repository -y multiverse
-sudo apt-get install -y libicu-dev libfontconfig1 libgdiplus ttf-mscorefonts-installer fontconfig
+sudo apt-get install -y ttf-mscorefonts-installer fontconfig
 ```
 
-What each package is for, measured on the 26.9 engine:
+What each package is for, measured on the 26.12 engine:
 
 - **ICU** (`libicu-dev`, any version your distribution ships) — without it the runtime cannot start: the first call aborts the Python process with "Couldn't find a valid ICU package". Do not set `DOTNET_SYSTEM_GLOBALIZATION_INVARIANT=1` to work around it.
 - **fontconfig** — the bundled SkiaSharp library loads `libfontconfig.so.1`.
-- **`libgdiplus`** — needed for stamp signatures and text-as-image signatures in any format, for barcode, QR code and image signatures that set a border or transparency, for every signature on PowerPoint and image (PNG, JPG, WEBP) files, and for text and stamp signature previews. Without it these fail with "The type initializer for 'Gdip' threw an exception". Text, barcode, QR code, image and digital signatures on PDF and Office documents work without it, including with a background, rotation, colors or margins.
-- **Microsoft core fonts** — PDF text and digital signatures use Times New Roman and Arial by default and fail with "Font Times New Roman was not found" / "Font Arial was not found" when the fonts are missing. Metric-compatible substitutes such as Liberation are not picked up; alternatively, set the signature's font to a font that is installed.
+- **Microsoft core fonts** (optional): text signatures use Times New Roman and digital signatures Arial by default. Without these fonts, the library draws them in the Liberation fonts if `fonts-liberation` is installed, otherwise in DejaVu, which Debian's `libfontconfig1` brings. Other Microsoft families, such as Verdana, raise "Font Verdana was not found" when they are missing. To choose the font yourself, set the signature's font; East Asian text needs a CJK font named explicitly (for example `Noto Sans CJK JP` from `fonts-noto-cjk`).
+- **`libgdiplus` is not needed.** Since 26.12 the library draws signatures with its own graphics engine, on every platform. 26.10 needed `libgdiplus` for stamps, text-as-image signatures, borders and transparency, PowerPoint and image files and previews, and failed without the core fonts with "Font Arial was not found".
 
-Versions up to 26.1 also needed `libssl1.1` and an old ICU (`libicu67`) from a Debian snapshot. 26.10 does not: it runs on the ICU and OpenSSL your distribution ships.
+Versions up to 26.1 also needed `libssl1.1` and an old ICU (`libicu67`) from a Debian snapshot. 26.10 and later do not: they run on the ICU and OpenSSL your distribution ships.
 
 ### macOS
 
-Install `mono-libgdiplus` for the same features as on Linux:
-
-```bash
-brew install mono-libgdiplus
-```
+No additional system libraries are required. `mono-libgdiplus`, which 26.10 needed, is not used.
 
 ### Windows
 

@@ -4,7 +4,7 @@ url: signature/python-net/getting-started/running-in-docker
 title: Running in Docker
 weight: 8
 description: "Run GroupDocs.Signature for Python via .NET in a Docker container: the Linux packages it needs, a minimal Dockerfile, how to pass a license at run time, and fixes for common errors."
-keywords: docker, dockerfile, linux, container, signature docker, libgdiplus, ICU, fonts, ttf-mscorefonts-installer
+keywords: docker, dockerfile, linux, container, signature docker, ICU, fontconfig, fonts, ttf-mscorefonts-installer
 productName: GroupDocs.Signature for Python via .NET
 hideChildren: False
 toc: True
@@ -17,11 +17,13 @@ In this guide, you'll learn how to run GroupDocs.Signature for Python via .NET i
 The wheel bundles the .NET runtime it needs, so the image needs no .NET or Mono installation. It does need the following Linux packages, the same ones listed in [System Requirements]({{< ref "signature/python-net/getting-started/system-requirements.md" >}}):
 
 * `libicu-dev` (ICU). Without it the runtime cannot start: the first call ends the Python process with "Couldn't find a valid ICU package".
-* `libfontconfig1` and `fontconfig`, which the bundled SkiaSharp library uses to find fonts.
-* `libgdiplus`, for stamp signatures, text rendered as an image, barcode, QR code and image signatures with a border or transparency, every signature on PowerPoint and image files, and signature previews.
-* `ttf-mscorefonts-installer` (the Microsoft core fonts). PDF text and digital signatures use Times New Roman and Arial by default. Metric-compatible substitutes such as Liberation are not picked up.
+* `libfontconfig1`, which the library uses to find fonts. In Debian it also brings the DejaVu fonts.
 
-Use a base image with glibc 2.27 or newer; the official `python:*-slim` images qualify. Versions up to 26.1 also needed `libssl1.1` and ICU 70 or older from a Debian snapshot. 26.10 needs neither and runs on the ICU and OpenSSL that the distribution ships.
+Optionally, `ttf-mscorefonts-installer` (the Microsoft core fonts). Text and digital signatures use Times New Roman and Arial by default; without the core fonts the library draws them in the Liberation fonts if `fonts-liberation` is installed, otherwise in DejaVu. Install the core fonts when a signature made in the container must use the same fonts as one made on Windows, or names another Microsoft family, such as Verdana.
+
+`libgdiplus` is not needed: since 26.12 the library draws signatures with its own graphics engine.
+
+Use a base image with glibc 2.27 or newer; the official `python:*-slim` images qualify. Versions up to 26.1 also needed `libssl1.1` and ICU 70 or older from a Debian snapshot. 26.10 and later need neither and run on the ICU and OpenSSL that the distribution ships.
 
 ## Basic Example
 
@@ -45,7 +47,7 @@ The sample application has the following folder structure:
 └── 📄 sign_pdf_with_text.py     # Application code
 ```
 
-The image is based on `python:3.13-slim` (Debian 13). The Microsoft core fonts are in Debian's `contrib` component and ask for a license agreement, so the Dockerfile enables `contrib` and accepts the agreement before installing them. Here are the essential parts:
+The image is based on `python:3.13-slim` (Debian 13) and installs ICU and fontconfig only. To add the Microsoft core fonts, see [System Requirements]({{< ref "signature/python-net/getting-started/system-requirements.md" >}}): they are in Debian's `contrib` component and ask for a license agreement. Here are the essential parts:
 
 {{< tabs "example_run_in_docker" >}}
 
@@ -55,21 +57,12 @@ The image is based on `python:3.13-slim` (Debian 13). The Microsoft core fonts a
 FROM python:3.13-slim
 
 # System packages GroupDocs.Signature needs on Linux:
-#   libicu-dev                  ICU: the .NET runtime cannot start without it
-#   libfontconfig1, fontconfig  font discovery for the bundled SkiaSharp library
-#   libgdiplus                  stamps, text rendered as an image, PowerPoint and
-#                               image files, signature previews
-#   ttf-mscorefonts-installer   Times New Roman and Arial for PDF text signatures
-# The fonts package lives in Debian's contrib component, asks for a EULA, and
-# downloads the fonts over HTTPS (hence ca-certificates).
-RUN sed -i '/^Components:/s/main/main contrib/' /etc/apt/sources.list.d/debian.sources \
-    && echo ttf-mscorefonts-installer msttcorefonts/accepted-mscorefonts-eula select true \
-        | debconf-set-selections \
-    && apt-get update \
-    && apt-get install -y --no-install-recommends \
-        libicu-dev libfontconfig1 fontconfig libgdiplus \
-        ttf-mscorefonts-installer ca-certificates \
-    && fc-cache -f \
+#   libicu-dev       ICU: the .NET runtime cannot start without it
+#   libfontconfig1   font discovery; in Debian it also brings the DejaVu fonts,
+#                    which the library uses for Times New Roman and Arial when
+#                    the Microsoft core fonts are not installed
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends libicu-dev libfontconfig1 \
     && rm -rf /var/lib/apt/lists/*
 
 WORKDIR /app
@@ -115,7 +108,7 @@ if __name__ == "__main__":
 
 {{< tab "requirements.txt" >}}
 {{< highlight text "" >}}
-groupdocs-signature-net==26.10.0
+groupdocs-signature-net==26.12.0
 {{< /highlight >}}
 {{< /tab >}}
 
@@ -170,8 +163,8 @@ The app prints `Signatures added: 1. File saved at output/signed_sample.pdf`, an
 ## Troubleshooting
 
 - **"Couldn't find a valid ICU package"**, with the process ending abruptly: install `libicu-dev`. Do not set `DOTNET_SYSTEM_GLOBALIZATION_INVARIANT=1` to work around it.
-- **"The type initializer for 'Gdip' threw an exception"**: install `libgdiplus`.
-- **"Font Times New Roman was not found"** or **"Font Arial was not found"**: install `ttf-mscorefonts-installer` and run `fc-cache -f`, or set the signature's font to a font that is installed in the image. [How to Sign PDFs in a Linux Container]({{< ref "signature/python-net/use-cases/signing-documents-linux-container-fonts.md" >}}) covers fonts in depth.
+- **"The type initializer for 'Gdip' threw an exception"**: the image installs a version older than 26.12. Upgrade, or install `libgdiplus`.
+- **"Font <name> was not found"**: the image has no font of that family. Install the package that holds it (`ttf-mscorefonts-installer` and `fontconfig` for Verdana and the other Microsoft families) and run `fc-cache -f`, or set the signature's font to a font that is installed in the image. Up to 26.10 this was also the error for the default fonts, Times New Roman and Arial. [How to Sign PDFs in a Linux Container]({{< ref "signature/python-net/use-cases/signing-documents-linux-container-fonts.md" >}}) covers fonts in depth.
 - **"Package 'ttf-mscorefonts-installer' has no installation candidate"**: enable the `contrib` component on Debian, or `multiverse` on Ubuntu (`add-apt-repository -y multiverse`).
 - **"The number of pages cannot exceed 2 in a trial version"**: the license was not applied. Check that `GROUPDOCS_LIC_PATH` is passed to the container. A license file that `GROUPDOCS_LIC_PATH` names but the container cannot see raises `LicenseError` instead ("... could not be applied: the file does not exist"); check the mount.
 
