@@ -46,7 +46,7 @@ def verify_qr_codes():
     with Signature("signed.pdf") as signature:
         options = QrCodeVerifyOptions()
         options.all_pages = True  # this value is set by default
-        options.text = "John"
+        options.text = "Grace"
         options.match_type = TextMatchType.CONTAINS
 
         result = signature.verify(options)
@@ -89,7 +89,7 @@ from groupdocs.signature.options import QrCodeVerifyOptions
 def verify_qr_codes_exact_match():
     with Signature("signed.pdf") as signature:
         options = QrCodeVerifyOptions()
-        options.text = "John Smith"
+        options.text = "Grace Holloway"
         options.match_type = TextMatchType.EXACT  # require exact match
         # If the encode type is not set, any QR code type is accepted
         options.encode_type = QrCodeTypes.QR
@@ -116,7 +116,7 @@ if __name__ == "__main__":
 {{< tab "verify-qr-codes-exact-match.txt" >}}  
 ```text
 Document is valid: True
-Verified QR code 'John Smith'
+Verified QR code 'Grace Holloway'
 ```
 [Download full output](/signature/python-net/_output_files/developer-guide/basic-usage/verify-document-for-signatures/verify-qr-code-signatures-in-the-document/verify_qr_codes_exact_match/verify-qr-codes-exact-match.txt)
 {{< /tab >}}

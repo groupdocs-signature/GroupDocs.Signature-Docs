@@ -90,7 +90,7 @@ if __name__ == "__main__":
 {{< /tab >}}
 {{< tab "updated_barcode_signature.docx" >}}  
 ```text
-Binary file (DOCX, 147 KB)
+Binary file (DOCX, 57 KB)
 ```
 [Download full output](/signature/python-net/_output_files/developer-guide/basic-usage/update-signatures-in-documents/update-barcode-signatures-in-document/update_barcode_signature/updated_barcode_signature.docx)
 {{< /tab >}}

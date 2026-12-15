@@ -102,7 +102,7 @@ if __name__ == "__main__":
 {{< /tab >}}
 {{< tab "signed_digital.pdf" >}}  
 ```text
-Binary file (PDF, 616 KB)
+Binary file (PDF, 679 KB)
 ```
 [Download full output](/signature/python-net/_output_files/developer-guide/basic-usage/electronic-signature-types/esign-document-with-digital-signature/sign_with_digital_signature/signed_digital.pdf)
 {{< /tab >}}
@@ -133,9 +133,9 @@ def sign_with_digital_signature_advanced():
         options.height = 100
 
         # Information stored in the signature
-        options.contact = "John Smith"
-        options.reason = "Approval"
-        options.location = "New York"
+        options.contact = "Grace Holloway"
+        options.reason = "Approved"
+        options.location = "Port Ellery"
 
         result = signature.sign("signed_digital_advanced.pdf", options)
         print(f"Signed with {len(result.succeeded)} digital signature(s)")
@@ -162,7 +162,7 @@ if __name__ == "__main__":
 {{< /tab >}}
 {{< tab "signed_digital_advanced.pdf" >}}  
 ```text
-Binary file (PDF, 616 KB)
+Binary file (PDF, 679 KB)
 ```
 [Download full output](/signature/python-net/_output_files/developer-guide/basic-usage/electronic-signature-types/esign-document-with-digital-signature/sign_with_digital_signature_advanced/signed_digital_advanced.pdf)
 {{< /tab >}}
@@ -212,7 +212,7 @@ if __name__ == "__main__":
 {{< /tab >}}
 {{< tab "signed_digital_stream.pdf" >}}  
 ```text
-Binary file (PDF, 612 KB)
+Binary file (PDF, 666 KB)
 ```
 [Download full output](/signature/python-net/_output_files/developer-guide/basic-usage/electronic-signature-types/esign-document-with-digital-signature/sign_with_certificate_from_stream/signed_digital_stream.pdf)
 {{< /tab >}}

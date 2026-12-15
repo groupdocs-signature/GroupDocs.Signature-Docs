@@ -64,11 +64,11 @@ def sign_pdf_with_event_qr_code():
     with Signature("sample.pdf") as signature:
         # Provide event data
         event_qr = Event()
-        event_qr.title = "Meeting"
-        event_qr.description = "Productivity issues"
-        event_qr.location = "room 408"
-        event_qr.start_date = datetime(2022, 6, 19, 15, 30, 0)
-        event_qr.end_date = datetime(2022, 6, 19, 17, 0, 0)
+        event_qr.title = "North Pier opening"
+        event_qr.description = "Opening of the North Pier distribution centre"
+        event_qr.location = "North Pier, Port Ellery"
+        event_qr.start_date = datetime(2026, 12, 1, 9, 0, 0)
+        event_qr.end_date = datetime(2026, 12, 1, 11, 30, 0)
 
         # Setup QR code signature options
         qr_options = QrCodeSignOptions()
@@ -93,7 +93,7 @@ if __name__ == "__main__":
 {{< /tab >}}
 {{< tab "signed_event.pdf" >}}  
 ```text
-Binary file (PDF, 122 KB)
+Binary file (PDF, 213 KB)
 ```
 [Download full output](/signature/python-net/_output_files/developer-guide/basic-usage/signature-use-cases/how-to-generate-qrcode-and-sign-document-using-python/sign_pdf_with_event_qr_code/signed_event.pdf)
 {{< /tab >}}
@@ -131,7 +131,7 @@ def generate_qr_code_image():
     # Setup QR code signature options
     qr_options = QrCodeSignOptions()
     qr_options.encode_type = QrCodeTypes.QR
-    qr_options.text = "Case 148-01"
+    qr_options.text = "HL-2027-014"
 
     # Create preview options
     preview_options = PreviewSignatureOptions(

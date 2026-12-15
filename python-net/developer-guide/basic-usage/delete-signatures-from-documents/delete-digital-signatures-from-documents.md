@@ -82,7 +82,7 @@ if __name__ == "__main__":
 {{< /tab >}}
 {{< tab "digital_signature_deleted.pdf" >}}  
 ```text
-Binary file (PDF, 197 KB)
+Binary file (PDF, 941 KB)
 ```
 [Download full output](/signature/python-net/_output_files/developer-guide/basic-usage/delete-signatures-from-documents/delete-digital-signatures-from-documents/delete_digital_signature/digital_signature_deleted.pdf)
 {{< /tab >}}

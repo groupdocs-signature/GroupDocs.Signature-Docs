@@ -69,7 +69,7 @@ def sign_pdf_with_codabar():
         barcode_options.horizontal_alignment = HorizontalAlignment.RIGHT
         barcode_options.top = 150
         barcode_options.encode_type = BarcodeTypes.CODABAR
-        barcode_options.text = "19/06/2022"
+        barcode_options.text = "16/12/2026"
 
         # Sign document
         result = signature.sign("signed_codabar.pdf", barcode_options)
@@ -87,13 +87,13 @@ if __name__ == "__main__":
 {{< /tab >}}
 {{< tab "signed_codabar.pdf" >}}  
 ```text
-Binary file (PDF, 46 KB)
+Binary file (PDF, 101 KB)
 ```
 [Download full output](/signature/python-net/_output_files/developer-guide/basic-usage/signature-use-cases/how-to-generate-barcode-and-sign-document-using-python/sign_pdf_with_codabar/signed_codabar.pdf)
 {{< /tab >}}
 {{< /tabs >}}
 
-Codabar encodes digits and the characters `- $ : / . +` only. Other characters are dropped without an error: the text `Approved_19/06/2022` would be encoded as `19/06/2022`. Pick a symbology such as Code 128 when the text contains letters.
+Codabar encodes digits and the characters `- $ : / . +` only. Other characters are dropped without an error: the text `Approved_16/12/2026` would be encoded as `16/12/2026`. Pick a symbology such as Code 128 when the text contains letters.
 
 A document signed with a Codabar might look like in the picture below. The Codabar format was developed for printed documents and might be useful in office document flow.
 
@@ -127,7 +127,7 @@ def generate_barcode_image():
     # Setup barcode signature options
     barcode_options = BarcodeSignOptions()
     barcode_options.encode_type = BarcodeTypes.CODE93
-    barcode_options.text = "Case 148-01"
+    barcode_options.text = "HL-2027-014"
 
     # Create preview options
     preview_options = PreviewSignatureOptions(
@@ -151,7 +151,7 @@ if __name__ == "__main__":
 {{< /tab >}}
 {{< tab "barcode_result.png" >}}  
 ```text
-Binary file (PNG, 2 KB)
+Binary file (PNG, 1 KB)
 ```
 [Download full output](/signature/python-net/_output_files/developer-guide/basic-usage/signature-use-cases/how-to-generate-barcode-and-sign-document-using-python/generate_barcode_image/barcode_result.png)
 {{< /tab >}}

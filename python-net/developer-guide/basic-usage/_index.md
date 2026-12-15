@@ -42,15 +42,24 @@ from groupdocs.pydrawing import Color                             # colors
 
 The following code shows the most common pattern to define a `Signature` object and call its methods:
 
+{{< tabs "basic-usage-example-45">}}
+{{< tab "Python" >}}
 ```python
 from groupdocs.signature import Signature
 from groupdocs.signature.options import TextSignOptions
 
 # Sign document with text signature
 with Signature("sample.docx") as signature:
-    text_sign_options = TextSignOptions("John Smith")
+    text_sign_options = TextSignOptions("Grace Holloway")
     signature.sign("SampleSigned.docx", text_sign_options)
 ```
+{{< /tab >}}
+{{< tab "sample.docx" >}}
+{{< tab-text >}}
+`sample.docx` is the sample file used in this example. Click [here](/signature/python-net/_sample_files/developer-guide/basic-usage/sample.docx) to download it.
+{{< /tab-text >}}
+{{< /tab >}}
+{{< /tabs >}}
 
 ## Key Features
 
@@ -90,6 +99,8 @@ import groupdocs.signature.domain.extensions as gsde
 
 The following code shows most used code pattern to define [Signature](https://reference.groupdocs.com/signature/python-net/groupdocs.signature/signature/) object and call its methods.  
 
+{{< tabs "basic-usage-example-102">}}
+{{< tab "Python" >}}
 ```python
 import groupdocs.signature as gs
 import groupdocs.signature.options as gso
@@ -98,8 +109,15 @@ import groupdocs.signature.options as gso
 with gs.Signature("sample.docx") as signature:
     info = signature.get_document_info()
     print(f"Pages: {info.page_count}")
-    result = signature.sign("SampleSigned.docx", gso.TextSignOptions("John Smith"))
+    result = signature.sign("SampleSigned.docx", gso.TextSignOptions("Grace Holloway"))
     print(f"Signatures added: {len(result.succeeded)}")
 ```
+{{< /tab >}}
+{{< tab "sample.docx" >}}
+{{< tab-text >}}
+`sample.docx` is the sample file used in this example. Click [here](/signature/python-net/_sample_files/developer-guide/basic-usage/sample.docx) to download it.
+{{< /tab-text >}}
+{{< /tab >}}
+{{< /tabs >}}
 
 Please check detailed examples of how to eSign documents, search and verify document signatures in the following guides:

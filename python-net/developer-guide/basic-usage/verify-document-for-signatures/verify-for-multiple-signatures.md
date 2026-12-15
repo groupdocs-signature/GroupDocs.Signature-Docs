@@ -50,21 +50,21 @@ from groupdocs.signature.options import (BarcodeVerifyOptions, DigitalVerifyOpti
 
 def verify_multiple_signature_types():
     with Signature("signed.pdf") as signature:
-        # Text signature that contains "John"
+        # Text signature that contains "Grace"
         text_options = TextVerifyOptions()
         text_options.all_pages = True  # this value is set by default
         text_options.signature_implementation = TextSignatureImplementation.NATIVE
-        text_options.text = "John"
+        text_options.text = "Grace"
         text_options.match_type = TextMatchType.CONTAINS
 
-        # Barcode signature that contains "12345"
+        # Barcode signature that contains "HL2027014"
         barcode_options = BarcodeVerifyOptions()
-        barcode_options.text = "12345"
+        barcode_options.text = "HL2027014"
         barcode_options.match_type = TextMatchType.CONTAINS
 
-        # QR code signature that contains "John"
+        # QR code signature that contains "Grace"
         qr_code_options = QrCodeVerifyOptions()
-        qr_code_options.text = "John"
+        qr_code_options.text = "Grace"
         qr_code_options.match_type = TextMatchType.CONTAINS
 
         # Digital signature made with this certificate for the reason "Approved"

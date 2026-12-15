@@ -62,7 +62,7 @@ from groupdocs.signature.domain import BarcodeTypes
 def sign_with_barcode_signature():
     with Signature("sample.pdf") as signature:
         # Create barcode signature options with the text to encode
-        options = BarcodeSignOptions("John Smith")
+        options = BarcodeSignOptions("Grace Holloway")
 
         # Set the barcode type
         options.encode_type = BarcodeTypes.CODE128
@@ -89,7 +89,7 @@ if __name__ == "__main__":
 {{< /tab >}}
 {{< tab "signed_barcode.pdf" >}}  
 ```text
-Binary file (PDF, 49 KB)
+Binary file (PDF, 104 KB)
 ```
 [Download full output](/signature/python-net/_output_files/developer-guide/basic-usage/electronic-signature-types/esign-document-with-barcode-signature/sign_with_barcode_signature/signed_barcode.pdf)
 {{< /tab >}}
@@ -113,7 +113,7 @@ from groupdocs.pydrawing import Color
 def sign_with_barcode_signature_advanced():
     with Signature("sample.pdf") as signature:
         # Pass the text and the barcode type to the constructor
-        options = BarcodeSignOptions("JohnSmith", BarcodeTypes.CODE128)
+        options = BarcodeSignOptions("HL2027014", BarcodeTypes.CODE128)
 
         # Put the barcode in the bottom right corner of the page
         options.width = 220
@@ -154,7 +154,7 @@ if __name__ == "__main__":
 {{< /tab >}}
 {{< tab "signed_barcode_advanced.pdf" >}}  
 ```text
-Binary file (PDF, 58 KB)
+Binary file (PDF, 113 KB)
 ```
 [Download full output](/signature/python-net/_output_files/developer-guide/basic-usage/electronic-signature-types/esign-document-with-barcode-signature/sign_with_barcode_signature_advanced/signed_barcode_advanced.pdf)
 {{< /tab >}}
@@ -174,10 +174,10 @@ from groupdocs.signature.domain import BarcodeTypes
 
 def sign_with_different_barcode_types():
     barcodes = [
-        (BarcodeTypes.EAN13, "123456789012"),            # 12 digits, check digit added
-        (BarcodeTypes.CODE39, "JOHN SMITH"),             # upper-case letters, digits
-        (BarcodeTypes.CODE128, "John Smith"),            # any ASCII text
-        (BarcodeTypes.PDF417, "John Smith, approved"),   # 2D barcode for longer text
+        (BarcodeTypes.EAN13, "123456789012"),                # 12 digits, check digit added
+        (BarcodeTypes.CODE39, "HL-2027-014"),                # upper-case letters, digits
+        (BarcodeTypes.CODE128, "Grace Holloway"),            # any ASCII text
+        (BarcodeTypes.PDF417, "Grace Holloway, approved"),   # 2D barcode for longer text
     ]
 
     # One sign options object per barcode, placed one below another
@@ -207,7 +207,7 @@ if __name__ == "__main__":
 {{< /tab >}}
 {{< tab "signed_barcode_types.pdf" >}}  
 ```text
-Binary file (PDF, 78 KB)
+Binary file (PDF, 145 KB)
 ```
 [Download full output](/signature/python-net/_output_files/developer-guide/basic-usage/electronic-signature-types/esign-document-with-barcode-signature/sign_with_different_barcode_types/signed_barcode_types.pdf)
 {{< /tab >}}

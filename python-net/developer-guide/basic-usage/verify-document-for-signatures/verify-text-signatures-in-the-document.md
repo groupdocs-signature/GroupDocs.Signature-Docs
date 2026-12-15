@@ -46,7 +46,7 @@ def verify_text_signatures():
     with Signature("signed.pdf") as signature:
         options = TextVerifyOptions()
         options.all_pages = True  # this value is set by default
-        options.text = "John Smith"
+        options.text = "Grace Holloway"
         options.match_type = TextMatchType.CONTAINS
 
         result = signature.verify(options)
@@ -89,7 +89,7 @@ from groupdocs.signature.options import TextVerifyOptions
 def verify_text_signature_exact_match():
     with Signature("signed.pdf") as signature:
         options = TextVerifyOptions()
-        options.text = "John Smith"
+        options.text = "Grace Holloway"
         options.match_type = TextMatchType.EXACT  # require exact match
         # Check text signatures that are part of the page content
         options.signature_implementation = TextSignatureImplementation.NATIVE
@@ -116,7 +116,7 @@ if __name__ == "__main__":
 {{< tab "verify-text-signature-exact-match.txt" >}}  
 ```text
 Document is valid: True
-Verified NATIVE text signature 'John Smith'
+Verified NATIVE text signature 'Grace Holloway'
 ```
 [Download full output](/signature/python-net/_output_files/developer-guide/basic-usage/verify-document-for-signatures/verify-text-signatures-in-the-document/verify_text_signature_exact_match/verify-text-signature-exact-match.txt)
 {{< /tab >}}

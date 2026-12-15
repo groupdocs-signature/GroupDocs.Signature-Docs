@@ -70,7 +70,7 @@ if __name__ == "__main__":
 {{< tab "search-digital.txt" >}}  
 ```text
 Found 1 digital signature(s)
-Signed on 2026-10-05 08:08:35 with the certificate of E=moriarty@ex.ex, CN=ProfJamesMoriarty, O=ProfMoriarty, C=AS
+Signed on 2026-12-16 10:00:00 with the certificate of E=grace.holloway@harborlane.example, OU=Test certificate - not trusted, O=Harbor Lane Provisions (TEST), CN=Grace Holloway
 Valid: True
 ```
 [Download full output](/signature/python-net/_output_files/developer-guide/basic-usage/search-for-electronic-signatures-in-document/search-for-digital-e-signatures/search_digital/search-digital.txt)
@@ -97,7 +97,7 @@ def search_digital_by_criteria():
         options.sign_date_time_from = datetime(2026, 1, 1)
         options.sign_date_time_to = datetime(2026, 12, 31)
         # ...whose comment is equal to this text
-        options.comments = "Approved by John Smith"
+        options.comments = "Approved by Grace Holloway"
 
         result = signature.search([options])
 
@@ -118,7 +118,7 @@ if __name__ == "__main__":
 {{< tab "search-digital-by-criteria.txt" >}}  
 ```text
 Found 1 matching digital signature(s)
-Signed on 2026-10-05 08:21:06+00:00, comment: 'Approved by John Smith', valid: True
+Signed on 2026-12-16 10:00:00+00:00, comment: 'Approved by Grace Holloway', valid: False
 ```
 [Download full output](/signature/python-net/_output_files/developer-guide/basic-usage/search-for-electronic-signatures-in-document/search-for-digital-e-signatures/search_digital_by_criteria/search-digital-by-criteria.txt)
 {{< /tab >}}

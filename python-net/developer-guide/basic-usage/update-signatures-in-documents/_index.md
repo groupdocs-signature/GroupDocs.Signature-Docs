@@ -33,6 +33,8 @@ structuredData:
 
 Here's a simple example showing how to update signatures in a document: find them with the `search` method, change their properties, and pass them to the `update` method. Like `update` itself, the example changes the document it opens, so it works on a copy:
 
+{{< tabs "update-signatures-in-documents-example-36">}}
+{{< tab "Python" >}}
 ```python
 import shutil
 
@@ -57,6 +59,13 @@ with Signature("updated.docx") as signature:
     else:
         print("No text signatures were found")
 ```
+{{< /tab >}}
+{{< tab "signed.docx" >}}
+{{< tab-text >}}
+`signed.docx` is the sample file used in this example. Click [here](/signature/python-net/_sample_files/developer-guide/basic-usage/update-signatures-in-documents/signed.docx) to download it.
+{{< /tab-text >}}
+{{< /tab >}}
+{{< /tabs >}}
 
 The following articles in this section provide detailed examples for updating specific types of signatures:
 

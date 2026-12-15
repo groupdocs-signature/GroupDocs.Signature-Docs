@@ -78,15 +78,15 @@ if __name__ == "__main__":
 {{< tab "search-types.txt" >}}  
 ```text
 Found 10 signature(s)
-TEXT signature on page 1 at (50, 480)
-TEXT signature on page 1 at (50, 530)
-TEXT signature on page 1 at (50, 379)
-IMAGE signature on page 1 at (50, 415)
-BARCODE signature on page 1 at (400, 375)
-BARCODE signature on page 1 at (400, 430)
-QR_CODE signature on page 1 at (270, 370)
-FORM_FIELD signature on page 1 at (50, 530)
-FORM_FIELD signature on page 1 at (270, 532)
+TEXT signature on page 1 at (100, 470)
+TEXT signature on page 1 at (440, 350)
+TEXT signature on page 1 at (100, 353)
+IMAGE signature on page 1 at (100, 390)
+BARCODE signature on page 1 at (100, 505)
+BARCODE signature on page 1 at (100, 565)
+QR_CODE signature on page 1 at (330, 350)
+FORM_FIELD signature on page 1 at (440, 350)
+FORM_FIELD signature on page 1 at (440, 380)
 [TRUNCATED]
 ```
 [Download full output](/signature/python-net/_output_files/developer-guide/basic-usage/search-for-electronic-signatures-in-document/search-for-multiple-e-signature-types/search_types/search-types.txt)
@@ -110,10 +110,10 @@ def search_types_with_filters():
         # Code 128 barcodes only
         barcode_options = BarcodeSearchOptions()
         barcode_options.encode_type = BarcodeTypes.CODE128
-        # QR codes whose text contains "John"
+        # QR codes whose text contains "Grace"
         qr_code_options = QrCodeSearchOptions()
         qr_code_options.encode_type = QrCodeTypes.QR
-        qr_code_options.text = "John"
+        qr_code_options.text = "Grace"
         qr_code_options.match_type = TextMatchType.CONTAINS
         # The "Author" metadata property
         metadata_options = MetadataSearchOptions()
@@ -141,9 +141,9 @@ if __name__ == "__main__":
 {{< tab "search-types-with-filters.txt" >}}  
 ```text
 Found 3 signature(s)
-BARCODE on page 1: 123456789012
-QR_CODE on page 1: John Smith
-METADATA: Author = John Smith
+BARCODE on page 1: HL2027014
+QR_CODE on page 1: Grace Holloway
+METADATA: Author = Grace Holloway
 ```
 [Download full output](/signature/python-net/_output_files/developer-guide/basic-usage/search-for-electronic-signatures-in-document/search-for-multiple-e-signature-types/search_types_with_filters/search-types-with-filters.txt)
 {{< /tab >}}

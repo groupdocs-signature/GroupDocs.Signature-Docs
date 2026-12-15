@@ -67,7 +67,7 @@ from groupdocs.signature.options import QrCodeSignOptions
 
 
 def sign_protected_pdf_without_password():
-    options = QrCodeSignOptions("Approved by John Smith", QrCodeTypes.QR)
+    options = QrCodeSignOptions("Approved by Grace Holloway", QrCodeTypes.QR)
     try:
         with Signature("protected.pdf") as signature:
             signature.sign("signed_no_password.pdf", options)
@@ -111,7 +111,7 @@ from groupdocs.signature.options import LoadOptions, QrCodeSignOptions
 def sign_protected_pdf_with_wrong_password():
     load_options = LoadOptions()
     load_options.password = "wrong-password"
-    options = QrCodeSignOptions("Approved by John Smith", QrCodeTypes.QR)
+    options = QrCodeSignOptions("Approved by Grace Holloway", QrCodeTypes.QR)
     try:
         with Signature("protected.pdf", load_options) as signature:
             signature.sign("signed_wrong_password.pdf", options)
@@ -153,7 +153,7 @@ from groupdocs.signature.options import LoadOptions, QrCodeSignOptions
 def sign_protected_pdf_keeping_password():
     load_options = LoadOptions()
     load_options.password = "1234567890"
-    options = QrCodeSignOptions("Approved by John Smith", QrCodeTypes.QR)
+    options = QrCodeSignOptions("Approved by Grace Holloway", QrCodeTypes.QR)
     options.left = 420
     options.top = 560
     options.width = 120
@@ -174,7 +174,7 @@ if __name__ == "__main__":
 {{< /tab >}}
 {{< tab "signed_original_password.pdf" >}}  
 ```text
-Binary file (PDF, 69 KB)
+Binary file (PDF, 124 KB)
 ```
 [Download full output](/signature/python-net/_output_files/use-cases/sign-password-protected-pdf/sign_protected_pdf_keeping_password/signed_original_password.pdf)
 {{< /tab >}}
@@ -201,7 +201,7 @@ def sign_protected_pdf_with_new_password():
     save_options.password = "new-password"
     save_options.permissions_password = "new-owner-password"
     save_options.use_original_password = False
-    options = QrCodeSignOptions("Approved by John Smith", QrCodeTypes.QR)
+    options = QrCodeSignOptions("Approved by Grace Holloway", QrCodeTypes.QR)
     with Signature("protected.pdf", load_options) as signature:
         result = signature.sign("signed_new_password.pdf", options, save_options)
         print(f"Signatures added: {len(result.succeeded)}")
@@ -226,7 +226,7 @@ if __name__ == "__main__":
 {{< /tab >}}
 {{< tab "signed_new_password.pdf" >}}  
 ```text
-Binary file (PDF, 69 KB)
+Binary file (PDF, 124 KB)
 ```
 [Download full output](/signature/python-net/_output_files/use-cases/sign-password-protected-pdf/sign_protected_pdf_with_new_password/signed_new_password.pdf)
 {{< /tab >}}
@@ -290,7 +290,7 @@ if __name__ == "__main__":
 {{< /tab >}}
 {{< tab "inspect-protected-pdf.txt" >}}  
 ```text
-Portable Document Format File, 1 page(s), 38869 bytes
+Portable Document Format File, 2 page(s), 94525 bytes
 ```
 [Download full output](/signature/python-net/_output_files/use-cases/sign-password-protected-pdf/inspect_protected_pdf/inspect-protected-pdf.txt)
 {{< /tab >}}
@@ -312,7 +312,7 @@ def verify_signed_protected_pdf():
     load_options.password = "1234567890"
     with Signature("signed_protected.pdf", load_options) as signature:
         options = QrCodeVerifyOptions()
-        options.text = "Approved by John Smith"
+        options.text = "Approved by Grace Holloway"
         options.all_pages = True
         result = signature.verify(options)
         print(f"Verified: {result.is_valid}, matching QR codes: {len(result.succeeded)}")

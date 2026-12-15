@@ -33,6 +33,8 @@ Electronically signed documents can be searched for specific signatures for diff
 
 Here's a basic example of how to search for signatures in a document using Python:
 
+{{< tabs "search-for-electronic-signatures-in-document-example-36">}}
+{{< tab "Python" >}}
 ```python
 from groupdocs.signature import Signature
 from groupdocs.signature.options import TextSearchOptions
@@ -48,5 +50,12 @@ with Signature("signed.pdf") as signature:
         print(f"Page number: {text_signature.page_number}")
         print(f"Position: X={text_signature.left}, Y={text_signature.top}")
 ```
+{{< /tab >}}
+{{< tab "signed.pdf" >}}
+{{< tab-text >}}
+`signed.pdf` is the sample file used in this example. Click [here](/signature/python-net/_sample_files/developer-guide/basic-usage/search-for-electronic-signatures-in-document/signed.pdf) to download it.
+{{< /tab-text >}}
+{{< /tab >}}
+{{< /tabs >}}
 
 The following articles discover how to find e-signatures of different types inside documents:

@@ -1,1 +1,3 @@
-Text signature 'John Smith' on page 1
+Text signature 'Approved' on page 1
+Text signature 'Grace Holloway' on page 1
+Text signature 'Grace Holloway' on page 1

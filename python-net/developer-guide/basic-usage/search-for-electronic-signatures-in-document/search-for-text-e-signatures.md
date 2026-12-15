@@ -66,9 +66,9 @@ if __name__ == "__main__":
 {{< tab "search-text.txt" >}}  
 ```text
 Found 3 text signature(s)
-ANNOTATION text signature 'Approved' on page 1 at (50, 480), size 90x22
-FORM_FIELD text signature 'John Smith' on page 1 at (50, 530), size 190x22
-NATIVE text signature 'John Smith' on page 1 at (50, 379), size 189x30
+ANNOTATION text signature 'Approved' on page 1 at (100, 470), size 100x22
+FORM_FIELD text signature 'Grace Holloway' on page 1 at (440, 350), size 130x20
+NATIVE text signature 'Grace Holloway' on page 1 at (100, 353), size 200x27
 ```
 [Download full output](/signature/python-net/_output_files/developer-guide/basic-usage/search-for-electronic-signatures-in-document/search-for-text-e-signatures/search_text/search-text.txt)
 {{< /tab >}}
@@ -92,8 +92,8 @@ def search_text_with_filters():
         # Search the first page only (page numbers start at 1)
         options.all_pages = False
         options.page_number = 1
-        # Return only text signatures that contain "John"...
-        options.text = "John"
+        # Return only text signatures that contain "Grace"...
+        options.text = "Grace"
         options.match_type = TextMatchType.CONTAINS
         # ...and are part of the page content
         options.signature_implementation = TextSignatureImplementation.NATIVE
@@ -119,7 +119,7 @@ if __name__ == "__main__":
 {{< tab "search-text-with-filters.txt" >}}  
 ```text
 Found 1 matching text signature(s)
-'John Smith' on page 1 at (50, 379), size 189x30
+'Grace Holloway' on page 1 at (100, 353), size 200x27
 ```
 [Download full output](/signature/python-net/_output_files/developer-guide/basic-usage/search-for-electronic-signatures-in-document/search-for-text-e-signatures/search_text_with_filters/search-text-with-filters.txt)
 {{< /tab >}}

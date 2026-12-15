@@ -33,6 +33,8 @@ structuredData:
 
 Here's a simple example showing how to verify signatures in a document. The `is_valid` property of the returned [VerificationResult](https://reference.groupdocs.com/signature/python-net/groupdocs.signature.domain/verificationresult/) is `True` when the document contains valid signatures that match the verification options, and `succeeded` lists them:
 
+{{< tabs "verify-document-for-signatures-example-36">}}
+{{< tab "Python" >}}
 ```python
 from groupdocs.signature import Signature
 from groupdocs.signature.domain import TextMatchType
@@ -42,7 +44,7 @@ from groupdocs.signature.options import TextVerifyOptions
 with Signature("signed.pdf") as signature:
     # Create verification options
     options = TextVerifyOptions()
-    options.text = "John Smith"
+    options.text = "Grace Holloway"
     options.match_type = TextMatchType.CONTAINS
 
     # Verify signatures
@@ -53,6 +55,13 @@ with Signature("signed.pdf") as signature:
     else:
         print("Document failed verification process.")
 ```
+{{< /tab >}}
+{{< tab "signed.pdf" >}}
+{{< tab-text >}}
+`signed.pdf` is the sample file used in this example. Click [here](/signature/python-net/_sample_files/developer-guide/basic-usage/verify-document-for-signatures/signed.pdf) to download it.
+{{< /tab-text >}}
+{{< /tab >}}
+{{< /tabs >}}
 
 The following articles in this section provide detailed examples for verifying specific types of signatures:
 

@@ -67,16 +67,16 @@ if __name__ == "__main__":
 {{< /tab >}}
 {{< tab "search-metadata.txt" >}}  
 ```text
-Found 10 metadata signature(s)
-Producer = Microsoft® Word 2016 (STRING)
-creator = DrNasmork (STRING)
-CreatorTool = Microsoft® Word 2016 (STRING)
-CreateDate = 2020-08-03 20:04:25+03:00 (DATE_TIME)
-ModifyDate = 2020-08-03 20:04:25+03:00 (DATE_TIME)
-Author = John Smith (STRING)
-DocumentId = DOC-2026-0042 (STRING)
-Department = Sales (STRING)
-DocumentID = uuid:D7DC5B44-D1CC-453B-BC66-B0362EAE6617 (STRING)
+Found 12 metadata signature(s)
+CreateDate = 2026-11-25 12:00:00+02:00 (DATE_TIME)
+ModifyDate = 2026-12-15 11:30:00+02:00 (DATE_TIME)
+CreatorTool = Aspose.Words (STRING)
+Author = Grace Holloway (STRING)
+DocumentId = HL-2027-014 (STRING)
+Department = Procurement (STRING)
+format = application/pdf (STRING)
+title = Supply agreement 2027 (STRING)
+creator = Lena Park (STRING)
 [TRUNCATED]
 ```
 [Download full output](/signature/python-net/_output_files/developer-guide/basic-usage/search-for-electronic-signatures-in-document/search-for-metadata-e-signatures/search_metadata/search-metadata.txt)
@@ -121,7 +121,7 @@ if __name__ == "__main__":
 {{< tab "search-metadata-by-name.txt" >}}  
 ```text
 Found 1 matching metadata signature(s)
-Author = John Smith
+Author = Grace Holloway
 ```
 [Download full output](/signature/python-net/_output_files/developer-guide/basic-usage/search-for-electronic-signatures-in-document/search-for-metadata-e-signatures/search_metadata_by_name/search-metadata-by-name.txt)
 {{< /tab >}}

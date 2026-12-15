@@ -65,7 +65,7 @@ if __name__ == "__main__":
 {{< tab "search-qr-codes.txt" >}}  
 ```text
 Found 1 QR code signature(s)
-QR code signature found at page 1 with type QR and text 'John Smith'
+QR code signature found at page 1 with type QR and text 'Grace Holloway'
 ```
 [Download full output](/signature/python-net/_output_files/developer-guide/basic-usage/search-for-electronic-signatures-in-document/search-for-qr-code-e-signatures/search_qr_codes/search-qr-codes.txt)
 {{< /tab >}}
@@ -91,8 +91,8 @@ def search_qr_codes_with_filters():
         options.page_number = 1
         # Return only QR codes of the QR type...
         options.encode_type = QrCodeTypes.QR
-        # ...whose text contains "John"
-        options.text = "John"
+        # ...whose text contains "Grace"
+        options.text = "Grace"
         options.match_type = TextMatchType.CONTAINS
 
         result = signature.search([options])
@@ -118,10 +118,10 @@ if __name__ == "__main__":
 {{< tab "search-qr-codes-with-filters.txt" >}}  
 ```text
 Found 1 matching QR code signature(s)
-Text: John Smith
+Text: Grace Holloway
 Page number: 1
-Position: X=270, Y=370
-Size: 100x100
+Position: X=330, Y=350
+Size: 90x90
 Encode type: QR
 ```
 [Download full output](/signature/python-net/_output_files/developer-guide/basic-usage/search-for-electronic-signatures-in-document/search-for-qr-code-e-signatures/search_qr_codes_with_filters/search-qr-codes-with-filters.txt)

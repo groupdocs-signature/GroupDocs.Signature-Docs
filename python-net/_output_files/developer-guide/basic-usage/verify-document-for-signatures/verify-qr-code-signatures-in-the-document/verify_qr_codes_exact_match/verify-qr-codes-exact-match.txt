@@ -1,2 +1,2 @@
 Document is valid: True
-Verified QR code 'John Smith'
+Verified QR code 'Grace Holloway'

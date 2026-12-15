@@ -66,7 +66,7 @@ def update_text_signature():
         text_signature = signatures[0]
         old_text = text_signature.text
         # Change the text
-        text_signature.text = "John Walkman"
+        text_signature.text = "Grace Holloway, Managing Director"
         # Change the position
         text_signature.left = text_signature.left + 10
         text_signature.top = text_signature.top + 10
@@ -93,7 +93,7 @@ if __name__ == "__main__":
 {{< /tab >}}
 {{< tab "updated_text_signature.docx" >}}  
 ```text
-Binary file (DOCX, 147 KB)
+Binary file (DOCX, 57 KB)
 ```
 [Download full output](/signature/python-net/_output_files/developer-guide/basic-usage/update-signatures-in-documents/update-text-signatures-in-document/update_text_signature/updated_text_signature.docx)
 {{< /tab >}}

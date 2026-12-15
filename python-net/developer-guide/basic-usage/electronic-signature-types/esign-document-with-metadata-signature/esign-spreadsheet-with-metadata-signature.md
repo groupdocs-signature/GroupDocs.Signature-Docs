@@ -60,7 +60,7 @@ def sign_xlsx():
 
         # Create a few Spreadsheet Metadata signatures
         signatures = [
-            SpreadsheetMetadataSignature("Author", "Mr.Scherlock Holmes"),
+            SpreadsheetMetadataSignature("Author", "Grace Holloway"),
             SpreadsheetMetadataSignature("DateCreated", datetime.now()),
             SpreadsheetMetadataSignature("DocumentId", 123456),
             SpreadsheetMetadataSignature("SignatureId", 123.456),
@@ -87,7 +87,7 @@ if __name__ == "__main__":
 {{< /tab >}}
 {{< tab "signed.xlsx" >}}  
 ```text
-Binary file (XLSX, 39 KB)
+Binary file (XLSX, 16 KB)
 ```
 [Download full output](/signature/python-net/_output_files/developer-guide/basic-usage/electronic-signature-types/esign-document-with-metadata-signature/esign-spreadsheet-with-metadata-signature/sign_xlsx/signed.xlsx)
 {{< /tab >}}

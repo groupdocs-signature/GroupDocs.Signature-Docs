@@ -28,18 +28,27 @@ GroupDocs.Signature works with [PDF, Microsoft Word, Excel and PowerPoint, OpenD
 
 Install the package with `pip install groupdocs-signature-net`, then sign a PDF in a few lines:
 
+{{< tabs "quick-example">}}
+{{< tab "Python" >}}
 ```python
 from groupdocs.signature import Signature
 from groupdocs.signature.options import TextSignOptions
 
 # Open a document and add a text signature to its first page
 with Signature("sample.pdf") as signature:
-    options = TextSignOptions("John Smith")
+    options = TextSignOptions("Grace Holloway")
     options.left = 100
     options.top = 100
     result = signature.sign("signed_sample.pdf", options)
     print(f"Signatures added: {len(result.succeeded)}")
 ```
+{{< /tab >}}
+{{< tab "sample.pdf" >}}
+{{< tab-text >}}
+`sample.pdf` is the sample file used in this example. Click [here](/signature/python-net/_sample_files/sample.pdf) to download it.
+{{< /tab-text >}}
+{{< /tab >}}
+{{< /tabs >}}
 
 See the [Quick Start Guide]({{< ref "signature/python-net/getting-started/quick-start-guide.md" >}}) for searching and verifying signatures.
 

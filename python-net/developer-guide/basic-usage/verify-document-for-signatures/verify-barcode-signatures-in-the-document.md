@@ -46,7 +46,7 @@ def verify_barcode_signatures():
     with Signature("signed.pdf") as signature:
         options = BarcodeVerifyOptions()
         options.all_pages = True  # this value is set by default
-        options.text = "12345"
+        options.text = "HL2027014"
         options.match_type = TextMatchType.CONTAINS
 
         result = signature.verify(options)
@@ -89,7 +89,7 @@ from groupdocs.signature.options import BarcodeVerifyOptions
 def verify_code128_barcode_signature():
     with Signature("signed.pdf") as signature:
         options = BarcodeVerifyOptions()
-        options.text = "123456789012"
+        options.text = "HL2027014"
         options.match_type = TextMatchType.EXACT  # require exact match
         # If the encode type is not set, any barcode type is accepted
         options.encode_type = BarcodeTypes.CODE128
@@ -116,7 +116,7 @@ if __name__ == "__main__":
 {{< tab "verify-code128-barcode-signature.txt" >}}  
 ```text
 Document is valid: True
-Verified Code128 barcode '123456789012'
+Verified Code128 barcode 'HL2027014'
 ```
 [Download full output](/signature/python-net/_output_files/developer-guide/basic-usage/verify-document-for-signatures/verify-barcode-signatures-in-the-document/verify_code128_barcode_signature/verify-code128-barcode-signature.txt)
 {{< /tab >}}

@@ -1,6 +1,6 @@
 Found 1 matching QR code signature(s)
-Text: John Smith
+Text: Grace Holloway
 Page number: 1
-Position: X=270, Y=370
-Size: 100x100
+Position: X=330, Y=350
+Size: 90x90
 Encode type: QR

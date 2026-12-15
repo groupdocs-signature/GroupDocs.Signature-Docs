@@ -69,7 +69,7 @@ if __name__ == "__main__":
 {{< tab "search-form-fields.txt" >}}  
 ```text
 Found 3 form field signature(s)
-Page 1: TEXT field 'ApprovedBy', value: 'John Smith'
+Page 1: TEXT field 'ApprovedBy', value: 'Grace Holloway'
 Page 1: CHECKBOX field 'Confirmed', value: True
 Page 1: DIGITAL_SIGNATURE field None, value: None
 ```
@@ -115,7 +115,7 @@ if __name__ == "__main__":
 {{< tab "search-form-fields-by-name.txt" >}}  
 ```text
 Found 1 matching form field signature(s)
-Field 'ApprovedBy' on page 1, value: John Smith
+Field 'ApprovedBy' on page 1, value: Grace Holloway
 ```
 [Download full output](/signature/python-net/_output_files/developer-guide/basic-usage/search-for-electronic-signatures-in-document/search-for-form-field-e-signatures/search_form_fields_by_name/search-form-fields-by-name.txt)
 {{< /tab >}}

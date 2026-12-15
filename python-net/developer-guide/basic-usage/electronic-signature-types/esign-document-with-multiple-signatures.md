@@ -73,7 +73,7 @@ def sign_with_multiple_signatures():
         barcode_options.height = 60
 
         # Define QR code signature options
-        qrcode_options = QrCodeSignOptions("JohnSmith")
+        qrcode_options = QrCodeSignOptions("Grace Holloway")
         qrcode_options.encode_type = QrCodeTypes.QR
         qrcode_options.left = 100
         qrcode_options.top = 520
@@ -118,7 +118,7 @@ if __name__ == "__main__":
 {{< /tab >}}
 {{< tab "signed_multiple.pdf" >}}  
 ```text
-Binary file (PDF, 740 KB)
+Binary file (PDF, 802 KB)
 ```
 [Download full output](/signature/python-net/_output_files/developer-guide/basic-usage/electronic-signature-types/esign-document-with-multiple-signatures/sign_with_multiple_signatures/signed_multiple.pdf)
 {{< /tab >}}
@@ -140,7 +140,7 @@ from groupdocs.signature.domain import (
 def sign_with_multiple_signatures_advanced():
     with Signature("sample.pdf") as signature:
         # Bold text signature at the top right, below the page header
-        text_options = TextSignOptions("Approved by John Smith")
+        text_options = TextSignOptions("Approved by Grace Holloway")
         font = SignatureFont()
         font.family_name = "Arial"
         font.size = 20
@@ -193,7 +193,7 @@ if __name__ == "__main__":
 {{< /tab >}}
 {{< tab "signed_multiple_advanced.pdf" >}}  
 ```text
-Binary file (PDF, 178 KB)
+Binary file (PDF, 292 KB)
 ```
 [Download full output](/signature/python-net/_output_files/developer-guide/basic-usage/electronic-signature-types/esign-document-with-multiple-signatures/sign_with_multiple_signatures_advanced/signed_multiple_advanced.pdf)
 {{< /tab >}}

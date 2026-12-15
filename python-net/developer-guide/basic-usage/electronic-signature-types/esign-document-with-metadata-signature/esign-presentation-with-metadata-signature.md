@@ -60,7 +60,7 @@ def sign_ppsx():
 
         # Create a few Presentation Metadata signatures
         signatures = [
-            PresentationMetadataSignature("Author", "Mr.Scherlock Holmes"),
+            PresentationMetadataSignature("Author", "Grace Holloway"),
             PresentationMetadataSignature("DateCreated", datetime.now()),
             PresentationMetadataSignature("DocumentId", 123456),
             PresentationMetadataSignature("SignatureId", 123.456),
@@ -87,7 +87,7 @@ if __name__ == "__main__":
 {{< /tab >}}
 {{< tab "signed.ppsx" >}}  
 ```text
-Binary file (PPSX, 65 KB)
+Binary file (PPSX, 139 KB)
 ```
 [Download full output](/signature/python-net/_output_files/developer-guide/basic-usage/electronic-signature-types/esign-document-with-metadata-signature/esign-presentation-with-metadata-signature/sign_ppsx/signed.ppsx)
 {{< /tab >}}

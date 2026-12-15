@@ -42,6 +42,8 @@ else:
 
 The same code signs every supported format; the library detects the format from the file:
 
+{{< tabs "supported-file-formats-example-45">}}
+{{< tab "Python" >}}
 ```python
 import os
 
@@ -52,9 +54,26 @@ from groupdocs.signature.options import TextSignOptions
 for source in ("sample.pdf", "sample.docx", "sample.xlsx"):
     name, extension = os.path.splitext(source)
     with Signature(source) as signature:
-        options = TextSignOptions("John Smith")
+        options = TextSignOptions("Grace Holloway")
         options.left = 100
         options.top = 100
         result = signature.sign(f"{name}_signed{extension}", options)
     print(f"{source}: {len(result.succeeded)} signature(s) added")
 ```
+{{< /tab >}}
+{{< tab "sample.pdf" >}}
+{{< tab-text >}}
+`sample.pdf` is the sample file used in this example. Click [here](/signature/python-net/_sample_files/getting-started/supported-file-formats/sample.pdf) to download it.
+{{< /tab-text >}}
+{{< /tab >}}
+{{< tab "sample.docx" >}}
+{{< tab-text >}}
+`sample.docx` is the sample file used in this example. Click [here](/signature/python-net/_sample_files/getting-started/supported-file-formats/sample.docx) to download it.
+{{< /tab-text >}}
+{{< /tab >}}
+{{< tab "sample.xlsx" >}}
+{{< tab-text >}}
+`sample.xlsx` is the sample file used in this example. Click [here](/signature/python-net/_sample_files/getting-started/supported-file-formats/sample.xlsx) to download it.
+{{< /tab-text >}}
+{{< /tab >}}
+{{< /tabs >}}

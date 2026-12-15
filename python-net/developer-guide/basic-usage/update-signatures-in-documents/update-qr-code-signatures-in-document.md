@@ -87,7 +87,7 @@ if __name__ == "__main__":
 {{< /tab >}}
 {{< tab "updated_qr_code_signature.docx" >}}  
 ```text
-Binary file (DOCX, 147 KB)
+Binary file (DOCX, 57 KB)
 ```
 [Download full output](/signature/python-net/_output_files/developer-guide/basic-usage/update-signatures-in-documents/update-qr-code-signatures-in-document/update_qr_code_signature/updated_qr_code_signature.docx)
 {{< /tab >}}

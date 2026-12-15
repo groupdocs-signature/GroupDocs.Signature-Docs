@@ -57,7 +57,7 @@ from groupdocs.pydrawing import Color
 def sign_with_text_signature():
     with Signature("sample.pdf") as signature:
         # Create text signature options
-        options = TextSignOptions("John Smith")
+        options = TextSignOptions("Grace Holloway")
 
         # Set signature position and size
         options.left = 100
@@ -88,7 +88,7 @@ if __name__ == "__main__":
 {{< /tab >}}
 {{< tab "signed_text.pdf" >}}  
 ```text
-Binary file (PDF, 122 KB)
+Binary file (PDF, 180 KB)
 ```
 [Download full output](/signature/python-net/_output_files/developer-guide/basic-usage/electronic-signature-types/esign-document-with-text-signature/sign_with_text_signature/signed_text.pdf)
 {{< /tab >}}
@@ -111,7 +111,7 @@ from groupdocs.pydrawing import Color
 
 def sign_with_text_signature_advanced():
     with Signature("sample.pdf") as signature:
-        options = TextSignOptions("John Smith")
+        options = TextSignOptions("Grace Holloway")
 
         # Put the signature in the bottom right corner of the page
         options.width = 220
@@ -159,7 +159,7 @@ if __name__ == "__main__":
 {{< /tab >}}
 {{< tab "signed_text_advanced.pdf" >}}  
 ```text
-Binary file (PDF, 51 KB)
+Binary file (PDF, 109 KB)
 ```
 [Download full output](/signature/python-net/_output_files/developer-guide/basic-usage/electronic-signature-types/esign-document-with-text-signature/sign_with_text_signature_advanced/signed_text_advanced.pdf)
 {{< /tab >}}

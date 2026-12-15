@@ -76,7 +76,7 @@ if __name__ == "__main__":
 {{< /tab >}}
 {{< tab "signed_spreadsheet.xlsx" >}}  
 ```text
-Binary file (XLSX, 45 KB)
+Binary file (XLSX, 20 KB)
 ```
 [Download full output](/signature/python-net/_output_files/developer-guide/basic-usage/signature-use-cases/how-to-sign-excel-macros-using-python/sign_spreadsheet_with_certificate/signed_spreadsheet.xlsx)
 {{< /tab >}}
@@ -149,7 +149,7 @@ if __name__ == "__main__":
 {{< /tab >}}
 {{< tab "signed_macros.xlsm" >}}  
 ```text
-Binary file (XLSM, 94 KB)
+Binary file (XLSM, 21 KB)
 ```
 [Download full output](/signature/python-net/_output_files/developer-guide/basic-usage/signature-use-cases/how-to-sign-excel-macros-using-python/sign_spreadsheet_macros_only/signed_macros.xlsm)
 {{< /tab >}}
@@ -215,7 +215,7 @@ if __name__ == "__main__":
 {{< /tab >}}
 {{< tab "signed_spreadsheet_and_macros.xlsm" >}}  
 ```text
-Binary file (XLSM, 99 KB)
+Binary file (XLSM, 25 KB)
 ```
 [Download full output](/signature/python-net/_output_files/developer-guide/basic-usage/signature-use-cases/how-to-sign-excel-macros-using-python/sign_spreadsheet_and_macros/signed_spreadsheet_and_macros.xlsm)
 {{< /tab >}}

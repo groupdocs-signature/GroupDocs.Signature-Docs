@@ -43,7 +43,7 @@ def verify_digital_signatures():
         options = DigitalVerifyOptions("certificate.pfx")
         options.password = "1234567890"
         # The subject of the signing certificate must contain this text
-        options.subject_name = "ProfJamesMoriarty"
+        options.subject_name = "Grace Holloway"
         # The signing reason stored in the PDF signature must be equal to this text
         options.reason = "Approved"
 
@@ -137,7 +137,7 @@ if __name__ == "__main__":
 {{< /tab >}}
 {{< tab "modified.pdf" >}}  
 ```text
-Binary file (PDF, 210 KB)
+Binary file (PDF, 1009 KB)
 ```
 [Download full output](/signature/python-net/_output_files/developer-guide/basic-usage/verify-document-for-signatures/verify-digital-signatures-in-the-document/verify_document_modified_after_signing/modified.pdf)
 {{< /tab >}}

@@ -98,7 +98,7 @@ if __name__ == "__main__":
 {{< /tab >}}
 {{< tab "signed_form_field.pdf" >}}  
 ```text
-Binary file (PDF, 37 KB)
+Binary file (PDF, 93 KB)
 ```
 [Download full output](/signature/python-net/_output_files/developer-guide/basic-usage/electronic-signature-types/esign-document-with-form-field-signature/sign_with_form_field_signature/signed_form_field.pdf)
 {{< /tab >}}
@@ -136,7 +136,7 @@ def fill_existing_form_fields():
         note_options.form_text_field_title = "ApprovalNote"
 
         # Put the signer's name into the rich-text field "UserSignatureFullName"
-        name_options = TextSignOptions("John Smith")
+        name_options = TextSignOptions("Grace Holloway")
         name_options.signature_implementation = TextSignatureImplementation.FORM_FIELD
         name_options.form_text_field_type = FormTextFieldType.RICH_TEXT
         name_options.form_text_field_title = "UserSignatureFullName"
@@ -157,7 +157,7 @@ if __name__ == "__main__":
 {{< /tab >}}
 {{< tab "filled_form.pdf" >}}  
 ```text
-Binary file (PDF, 40 KB)
+Binary file (PDF, 46 KB)
 ```
 [Download full output](/signature/python-net/_output_files/developer-guide/basic-usage/electronic-signature-types/esign-document-with-form-field-signature/fill_existing_form_fields/filled_form.pdf)
 {{< /tab >}}

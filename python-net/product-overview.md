@@ -65,7 +65,7 @@ def sign_pdf_with_text_signature():
     # Open the document; the with-block releases the file when it ends
     with Signature("sample.pdf") as signature:
         # A text signature 100 pixels from the left and top edges of the first page
-        options = TextSignOptions("John Smith")
+        options = TextSignOptions("Grace Holloway")
         options.left = 100
         options.top = 100
 
@@ -87,14 +87,24 @@ from groupdocs.signature.options import TextVerifyOptions
 def verify_text_signature():
     with Signature("signed.pdf") as signature:
         # Verification succeeds when a text signature with exactly this text is found
-        options = TextVerifyOptions("John Smith")
+        options = TextVerifyOptions("Grace Holloway")
         result = signature.verify(options)
-        print(f"Document is signed by John Smith: {result.is_valid}")
+        print(f"Document is signed by Grace Holloway: {result.is_valid}")
 
 
 if __name__ == "__main__":
     verify_text_signature()
 ```
+{{< /tab >}}
+{{< tab "sample.pdf" >}}
+{{< tab-text >}}
+`sample.pdf` is the sample file used in this example. Click [here](/signature/python-net/_sample_files/product-overview/sample.pdf) to download it.
+{{< /tab-text >}}
+{{< /tab >}}
+{{< tab "signed.pdf" >}}
+{{< tab-text >}}
+`signed.pdf` is the sample file used in this example. Click [here](/signature/python-net/_sample_files/product-overview/signed.pdf) to download it.
+{{< /tab-text >}}
 {{< /tab >}}
 {{< /tabs >}}
 

@@ -77,7 +77,7 @@ if __name__ == "__main__":
 {{< tab "search-images.txt" >}}  
 ```text
 Found 1 image signature(s)
-Page 1: 14552 bytes at (50, 415), size 150x50
+Page 1: 42509 bytes at (100, 390), size 168x70
 ```
 [Download full output](/signature/python-net/_output_files/developer-guide/basic-usage/search-for-electronic-signatures-in-document/search-for-image-e-signatures/search_images/search-images.txt)
 {{< /tab >}}
@@ -134,7 +134,7 @@ if __name__ == "__main__":
 {{< /tab >}}
 {{< tab "image_signature_1.png" >}}  
 ```text
-Binary file (PNG, 14 KB)
+Binary file (PNG, 42 KB)
 ```
 [Download full output](/signature/python-net/_output_files/developer-guide/basic-usage/search-for-electronic-signatures-in-document/search-for-image-e-signatures/extract_image_signatures/image_signature_1.png)
 {{< /tab >}}

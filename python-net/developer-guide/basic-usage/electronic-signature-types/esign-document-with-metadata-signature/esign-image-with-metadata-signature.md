@@ -62,7 +62,7 @@ def sign_png():
         metadata_id = 41996
 
         # Add several Image Metadata signatures with values of different types
-        options.add(ImageMetadataSignature(metadata_id, "Mr.Scherlock Holmes"))  # text
+        options.add(ImageMetadataSignature(metadata_id, "Grace Holloway"))  # text
         options.add(ImageMetadataSignature(metadata_id + 1, datetime.now()))      # date and time
         options.add(ImageMetadataSignature(metadata_id + 2, 123456))              # whole number
         options.add(ImageMetadataSignature(metadata_id + 3, 123.456))             # floating-point number
@@ -85,7 +85,7 @@ if __name__ == "__main__":
 {{< /tab >}}
 {{< tab "signed.png" >}}  
 ```text
-Binary file (PNG, 60 KB)
+Binary file (PNG, 82 KB)
 ```
 [Download full output](/signature/python-net/_output_files/developer-guide/basic-usage/electronic-signature-types/esign-document-with-metadata-signature/esign-image-with-metadata-signature/sign_png/signed.png)
 {{< /tab >}}

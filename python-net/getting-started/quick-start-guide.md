@@ -104,7 +104,7 @@ def sign_pdf_with_text_signature():
     # Open the document; the with-block releases the file when it ends
     with Signature("sample.pdf") as signature:
         # A text signature 100 pixels from the left and top edges of the first page
-        options = TextSignOptions("John Smith")
+        options = TextSignOptions("Grace Holloway")
         options.left = 100
         options.top = 100
 
@@ -124,7 +124,7 @@ if __name__ == "__main__":
 {{< /tab >}}
 {{< tab "signed_sample.pdf" >}}  
 ```text
-Binary file (PDF, 125 KB)
+Binary file (PDF, 182 KB)
 ```
 [Download full output](/signature/python-net/_output_files/getting-started/quick-start-guide/sign_pdf_with_text_signature/signed_sample.pdf)
 {{< /tab >}}
@@ -160,7 +160,9 @@ if __name__ == "__main__":
 {{< /tab >}}
 {{< tab "search-document-signatures.txt" >}}  
 ```text
-Text signature 'John Smith' on page 1
+Text signature 'Approved' on page 1
+Text signature 'Grace Holloway' on page 1
+Text signature 'Grace Holloway' on page 1
 ```
 [Download full output](/signature/python-net/_output_files/getting-started/quick-start-guide/search_document_for_signatures/search-document-signatures.txt)
 {{< /tab >}}
@@ -179,9 +181,9 @@ from groupdocs.signature.options import TextVerifyOptions
 
 def verify_text_signature():
     with Signature("signed.pdf") as signature:
-        options = TextVerifyOptions("John Smith")
+        options = TextVerifyOptions("Grace Holloway")
         result = signature.verify(options)
-        print(f"Document is signed by John Smith: {result.is_valid}")
+        print(f"Document is signed by Grace Holloway: {result.is_valid}")
 
 
 if __name__ == "__main__":
@@ -195,7 +197,7 @@ if __name__ == "__main__":
 {{< /tab >}}
 {{< tab "verify-text-signature.txt" >}}  
 ```text
-Document is signed by John Smith: True
+Document is signed by Grace Holloway: True
 ```
 [Download full output](/signature/python-net/_output_files/getting-started/quick-start-guide/verify_text_signature/verify-text-signature.txt)
 {{< /tab >}}

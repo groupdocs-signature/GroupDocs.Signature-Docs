@@ -105,8 +105,8 @@ if __name__ == "__main__":
 {{< /tab >}}
 {{< tab "generate-document-preview-outputs.zip" >}}  
 ```text
-preview_page_1.png (75 KB)
-preview_page_2.png (64 KB)
+preview_page_1.png (46 KB)
+preview_page_2.png (62 KB)
 ```
 [Download full output](/signature/python-net/_output_files/developer-guide/basic-usage/generate-document-pages-preview/generate_document_preview/generate-document-preview-outputs.zip)
 {{< /tab >}}
@@ -157,8 +157,8 @@ if __name__ == "__main__":
 {{< /tab >}}
 {{< tab "generate-document-preview-from-stream.txt" >}}  
 ```text
-Page 1: 276092 bytes of JPEG
-Page 2: 224242 bytes of JPEG
+Page 1: 149506 bytes of JPEG
+Page 2: 253668 bytes of JPEG
 ```
 [Download full output](/signature/python-net/_output_files/developer-guide/basic-usage/generate-document-pages-preview/generate_document_preview_from_stream/generate-document-preview-from-stream.txt)
 {{< /tab >}}
@@ -202,7 +202,7 @@ if __name__ == "__main__":
 {{< /tab >}}
 {{< tab "preview_page_2.png" >}}  
 ```text
-Binary file (PNG, 64 KB)
+Binary file (PNG, 62 KB)
 ```
 [Download full output](/signature/python-net/_output_files/developer-guide/basic-usage/generate-document-pages-preview/generate_document_preview_of_selected_pages/preview_page_2.png)
 {{< /tab >}}
@@ -248,8 +248,8 @@ if __name__ == "__main__":
 {{< /tab >}}
 {{< tab "generate-document-preview-with-resolution-outputs.zip" >}}  
 ```text
-preview_page_1_150dpi.jpg (495 KB)
-preview_page_2_150dpi.jpg (425 KB)
+preview_page_1_150dpi.jpg (291 KB)
+preview_page_2_150dpi.jpg (468 KB)
 ```
 [Download full output](/signature/python-net/_output_files/developer-guide/basic-usage/generate-document-pages-preview/generate_document_preview_with_resolution/generate-document-preview-with-resolution-outputs.zip)
 {{< /tab >}}

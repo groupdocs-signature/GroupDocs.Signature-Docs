@@ -60,7 +60,7 @@ def sign_docx():
 
         # Create a few Word Processing Metadata signatures
         signatures = [
-            WordProcessingMetadataSignature("Author", "Mr.Scherlock Holmes"),
+            WordProcessingMetadataSignature("Author", "Grace Holloway"),
             WordProcessingMetadataSignature("DateCreated", datetime.now()),
             WordProcessingMetadataSignature("DocumentId", 123456),
             WordProcessingMetadataSignature("SignatureId", 123.456),
@@ -87,7 +87,7 @@ if __name__ == "__main__":
 {{< /tab >}}
 {{< tab "signed.docx" >}}  
 ```text
-Binary file (DOCX, 45 KB)
+Binary file (DOCX, 16 KB)
 ```
 [Download full output](/signature/python-net/_output_files/developer-guide/basic-usage/electronic-signature-types/esign-document-with-metadata-signature/esign-word-processing-document-with-metadata-signature/sign_docx/signed.docx)
 {{< /tab >}}

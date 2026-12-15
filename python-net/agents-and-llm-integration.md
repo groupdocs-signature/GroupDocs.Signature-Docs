@@ -147,17 +147,42 @@ with Signature("signed.pdf") as signature:
     print(json.dumps(record, indent=2))
 ```
 
-For the [quick start sample](/signature/python-net/_sample_files/getting-started/quick-start-guide/signed.pdf) it prints:
+For the [sample document](/signature/python-net/_sample_files/agents-and-llm-integration/signed.pdf) it prints:
 
 ```json
 {
   "format": "Portable Document Format File",
-  "pages": 1,
+  "pages": 2,
   "signatures": [
     {
       "type": "TEXT",
       "page": 1,
-      "text": "John Smith"
+      "text": "Approved"
+    },
+    {
+      "type": "TEXT",
+      "page": 1,
+      "text": "Grace Holloway"
+    },
+    {
+      "type": "TEXT",
+      "page": 1,
+      "text": "Grace Holloway"
+    },
+    {
+      "type": "BARCODE",
+      "page": 1,
+      "text": "HL2027014"
+    },
+    {
+      "type": "BARCODE",
+      "page": 1,
+      "text": "HL-2027-014"
+    },
+    {
+      "type": "QR_CODE",
+      "page": 1,
+      "text": "Grace Holloway"
     }
   ]
 }

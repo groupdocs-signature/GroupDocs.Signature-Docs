@@ -89,7 +89,7 @@ if __name__ == "__main__":
 {{< /tab >}}
 {{< tab "updated_image_signature.docx" >}}  
 ```text
-Binary file (DOCX, 147 KB)
+Binary file (DOCX, 57 KB)
 ```
 [Download full output](/signature/python-net/_output_files/developer-guide/basic-usage/update-signatures-in-documents/update-image-signatures-in-document/update_image_signature/updated_image_signature.docx)
 {{< /tab >}}

@@ -82,7 +82,7 @@ if __name__ == "__main__":
 {{< /tab >}}
 {{< tab "barcode_signature_deleted.docx" >}}  
 ```text
-Binary file (DOCX, 146 KB)
+Binary file (DOCX, 56 KB)
 ```
 [Download full output](/signature/python-net/_output_files/developer-guide/basic-usage/delete-signatures-from-documents/delete-barcode-signatures-from-documents/delete_barcode_signature/barcode_signature_deleted.docx)
 {{< /tab >}}

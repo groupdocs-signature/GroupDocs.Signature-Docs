@@ -72,7 +72,7 @@ if __name__ == "__main__":
 {{< /tab >}}
 {{< tab "all_text_signatures_deleted.docx" >}}  
 ```text
-Binary file (DOCX, 147 KB)
+Binary file (DOCX, 57 KB)
 ```
 [Download full output](/signature/python-net/_output_files/developer-guide/basic-usage/delete-signatures-from-documents/delete-signatures-of-the-certain-type/delete_signatures_by_type/all_text_signatures_deleted.docx)
 {{< /tab >}}

@@ -84,7 +84,7 @@ if __name__ == "__main__":
 {{< /tab >}}
 {{< tab "image_signature_deleted.pptx" >}}  
 ```text
-Binary file (PPTX, 140 KB)
+Binary file (PPTX, 142 KB)
 ```
 [Download full output](/signature/python-net/_output_files/developer-guide/basic-usage/delete-signatures-from-documents/delete-image-signatures-from-documents/delete_image_signature/image_signature_deleted.pptx)
 {{< /tab >}}

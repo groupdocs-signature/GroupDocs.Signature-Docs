@@ -26,6 +26,8 @@ structuredData:
 
 Here's a simple example showing how to add a text signature to a document using Python:
 
+{{< tabs "sign_with_text">}}
+{{< tab "Python" >}}
 ```python
 from groupdocs.signature import Signature
 from groupdocs.signature.options import TextSignOptions
@@ -36,7 +38,7 @@ from groupdocs.pydrawing import Color
 def sign_with_text():
     with Signature("sample.pdf") as signature:
         # Create text signature options
-        options = TextSignOptions("John Smith")
+        options = TextSignOptions("Grace Holloway")
 
         # Set text signature position and size
         options.left = 100
@@ -60,6 +62,13 @@ def sign_with_text():
 if __name__ == "__main__":
     sign_with_text()
 ```
+{{< /tab >}}
+{{< tab "sample.pdf" >}}
+{{< tab-text >}}
+`sample.pdf` is the sample file used in this example. Click [here](/signature/python-net/_sample_files/developer-guide/basic-usage/electronic-signature-types/sample.pdf) to download it.
+{{< /tab-text >}}
+{{< /tab >}}
+{{< /tabs >}}
 
 ## Supported Signature Types
 

@@ -195,7 +195,7 @@ if __name__ == "__main__":
 {{< /tab >}}
 {{< tab "font_probe.pdf" >}}  
 ```text
-Binary file (PDF, 123 KB)
+Binary file (PDF, 179 KB)
 ```
 [Download full output](/signature/python-net/_output_files/use-cases/signing-documents-linux-container-fonts/probe_font_family/font_probe.pdf)
 {{< /tab >}}
@@ -224,8 +224,8 @@ from groupdocs.signature import GroupDocsSignatureException, Signature
 from groupdocs.signature.domain import SignatureFont
 from groupdocs.signature.options import TextSignOptions
 
-LATIN_TEXT = "John Smith"
-CJK_TEXT = "山田太郎"
+LATIN_TEXT = "Grace Holloway"
+CJK_TEXT = "ハーバーレーン"
 LATIN_CANDIDATES = ["Arial", "Times New Roman", "DejaVu Sans", "Liberation Sans"]
 CJK_CANDIDATES = ["Noto Sans CJK JP", "Noto Sans CJK SC", "MS Gothic", "SimSun", "Microsoft YaHei", "Malgun Gothic"]
 
@@ -285,8 +285,8 @@ if __name__ == "__main__":
 {{< /tab >}}
 {{< tab "sign-with-resolved-fonts-outputs.zip" >}}  
 ```text
-font_probe.pdf (140 KB)
-signed_fonts.pdf (254 KB)
+font_probe.pdf (196 KB)
+signed_fonts.pdf (288 KB)
 ```
 [Download full output](/signature/python-net/_output_files/use-cases/signing-documents-linux-container-fonts/sign_with_resolved_fonts/sign-with-resolved-fonts-outputs.zip)
 {{< /tab >}}
@@ -315,7 +315,7 @@ from groupdocs.signature.options import TextVerifyOptions
 
 def verify_text_signatures():
     with Signature("signed.pdf") as signature:
-        for label, text in (("Latin", "John Smith"), ("CJK", "山田太郎")):
+        for label, text in (("Latin", "Grace Holloway"), ("CJK", "ハーバーレーン")):
             options = TextVerifyOptions(text)
             options.all_pages = True
             result = signature.verify(options)

@@ -75,7 +75,7 @@ def sign_with_stamp_signature():
 
         # Outer line: a ring of text around the stamp
         outer_line = StampLine()
-        outer_line.text = " * European Union * European Union  * European Union  *"
+        outer_line.text = " * Harbor Lane Provisions * Harbor Lane Provisions *"
         outer_line.font.size = 12
         outer_line.height = 22
         outer_line.text_bottom_intent = 6
@@ -85,7 +85,7 @@ def sign_with_stamp_signature():
 
         # Inner line: a horizontal line of text inside the ring
         inner_line = StampLine()
-        inner_line.text = "John"
+        inner_line.text = "Grace"
         inner_line.text_color = Color.medium_violet_red
         inner_line.font.size = 20
         inner_line.font.bold = True
@@ -108,7 +108,7 @@ if __name__ == "__main__":
 {{< /tab >}}
 {{< tab "signed_stamp.docx" >}}  
 ```text
-Binary file (DOCX, 56 KB)
+Binary file (DOCX, 27 KB)
 ```
 [Download full output](/signature/python-net/_output_files/developer-guide/basic-usage/electronic-signature-types/esign-document-with-stamp-signature/sign_with_stamp_signature/signed_stamp.docx)
 {{< /tab >}}
@@ -157,8 +157,8 @@ def sign_with_stamp_signature_advanced():
             options.outer_lines.append(line)
 
         # Two inner lines of text in the middle of the stamp
-        options.inner_lines.append(create_stamp_line("John Smith", 16, 32, Color.dark_blue))
-        options.inner_lines.append(create_stamp_line("CEO", 12, 24, Color.dark_blue))
+        options.inner_lines.append(create_stamp_line("G. Holloway", 16, 32, Color.dark_blue))
+        options.inner_lines.append(create_stamp_line("Director", 12, 24, Color.dark_blue))
 
         result = signature.sign("signed_stamp_advanced.docx", options)
         print(f"Signed with {len(result.succeeded)} stamp signature(s)")
@@ -175,7 +175,7 @@ if __name__ == "__main__":
 {{< /tab >}}
 {{< tab "signed_stamp_advanced.docx" >}}  
 ```text
-Binary file (DOCX, 63 KB)
+Binary file (DOCX, 34 KB)
 ```
 [Download full output](/signature/python-net/_output_files/developer-guide/basic-usage/electronic-signature-types/esign-document-with-stamp-signature/sign_with_stamp_signature_advanced/signed_stamp_advanced.docx)
 {{< /tab >}}

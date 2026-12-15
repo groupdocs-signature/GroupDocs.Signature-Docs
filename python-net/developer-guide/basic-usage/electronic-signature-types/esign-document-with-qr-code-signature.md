@@ -66,7 +66,7 @@ from groupdocs.signature.domain import QrCodeTypes
 def sign_with_qr_code_signature():
     with Signature("sample.pdf") as signature:
         # Create QR code signature options with the text to encode
-        options = QrCodeSignOptions("John Smith")
+        options = QrCodeSignOptions("Grace Holloway")
 
         # Set the QR code type
         options.encode_type = QrCodeTypes.QR
@@ -93,7 +93,7 @@ if __name__ == "__main__":
 {{< /tab >}}
 {{< tab "signed_qr_code.pdf" >}}  
 ```text
-Binary file (PDF, 57 KB)
+Binary file (PDF, 113 KB)
 ```
 [Download full output](/signature/python-net/_output_files/developer-guide/basic-usage/electronic-signature-types/esign-document-with-qr-code-signature/sign_with_qr_code_signature/signed_qr_code.pdf)
 {{< /tab >}}
@@ -156,7 +156,7 @@ if __name__ == "__main__":
 {{< /tab >}}
 {{< tab "signed_qr_code_advanced.pdf" >}}  
 ```text
-Binary file (PDF, 103 KB)
+Binary file (PDF, 158 KB)
 ```
 [Download full output](/signature/python-net/_output_files/developer-guide/basic-usage/electronic-signature-types/esign-document-with-qr-code-signature/sign_with_qr_code_signature_advanced/signed_qr_code_advanced.pdf)
 {{< /tab >}}

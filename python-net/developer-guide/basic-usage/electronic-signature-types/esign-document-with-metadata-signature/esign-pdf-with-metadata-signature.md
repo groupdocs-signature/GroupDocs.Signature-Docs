@@ -60,7 +60,7 @@ def sign_pdf():
         options = MetadataSignOptions()
 
         # Add metadata signatures with values of different types
-        options.add(PdfMetadataSignature("Author", "Mr.Scherlock Holmes"))  # text
+        options.add(PdfMetadataSignature("Author", "Grace Holloway"))  # text
         options.add(PdfMetadataSignature("CreatedOn", datetime.now()))      # date and time
         options.add(PdfMetadataSignature("DocumentId", 123456))             # whole number
         options.add(PdfMetadataSignature("SignatureId", 123.456))           # floating-point number
@@ -83,7 +83,7 @@ if __name__ == "__main__":
 {{< /tab >}}
 {{< tab "signed.pdf" >}}  
 ```text
-Binary file (PDF, 36 KB)
+Binary file (PDF, 92 KB)
 ```
 [Download full output](/signature/python-net/_output_files/developer-guide/basic-usage/electronic-signature-types/esign-document-with-metadata-signature/esign-pdf-with-metadata-signature/sign_pdf/signed.pdf)
 {{< /tab >}}
@@ -110,7 +110,7 @@ def sign_pdf_standard():
         # Copy the standard PDF metadata signatures with new values
         now = datetime.now()
         signatures = [
-            PdfMetadataSignatures.AUTHOR.clone("Mr.Scherlock Holmes"),
+            PdfMetadataSignatures.AUTHOR.clone("Grace Holloway"),
             PdfMetadataSignatures.CREATE_DATE.clone(now - timedelta(days=1)),
             PdfMetadataSignatures.METADATA_DATE.clone(now - timedelta(days=2)),
             PdfMetadataSignatures.CREATOR_TOOL.clone("GD.Signature-Test"),
@@ -143,7 +143,7 @@ if __name__ == "__main__":
 {{< /tab >}}
 {{< tab "signed_standard.pdf" >}}  
 ```text
-Binary file (PDF, 36 KB)
+Binary file (PDF, 91 KB)
 ```
 [Download full output](/signature/python-net/_output_files/developer-guide/basic-usage/electronic-signature-types/esign-document-with-metadata-signature/esign-pdf-with-metadata-signature/sign_pdf_standard/signed_standard.pdf)
 {{< /tab >}}
