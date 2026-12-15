@@ -14,7 +14,7 @@ The GroupDocs.Signature MCP server runs **anywhere Docker runs**, or on any OS w
 | | Docker channel (recommended) | NuGet channel (`dnx`) |
 |---|---|---|
 | Runtime | Docker Desktop / docker engine | .NET 10 SDK (includes `dnx`) |
-| Native deps | bundled in the image | Windows: built-in GDI+ · Linux: `libgdiplus`, `libfontconfig1`, MS core fonts · macOS: `mono-libgdiplus` |
+| Native deps | bundled in the image (fontconfig and fonts) | Windows: none · Linux: `fontconfig` and fonts (`ttf-mscorefonts-installer`) · macOS: none for Latin text. No `libgdiplus` since 26.12.1 |
 | Architectures | linux/amd64 + linux/arm64 (Apple Silicon native) | any .NET 10 platform |
 | Installer scripts | PowerShell 5.1 (Windows built-in) or PowerShell 7 (`pwsh`, macOS/Linux) | same |
 | Disk | image ~download once per version | package cached by `dnx`/NuGet |

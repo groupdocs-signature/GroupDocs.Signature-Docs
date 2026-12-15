@@ -7,7 +7,7 @@ description: "The sign MCP tool signs a document with a text, QR code, barcode, 
 keywords: sign MCP tool, sign PDF with AI agent, add QR code signature, digital signature MCP tool, esign document AI
 productName: GroupDocs.Signature MCP Server
 generated: true
-serverVersion: 26.12.1
+serverVersion: 26.12.2
 toc: True
 ---
 

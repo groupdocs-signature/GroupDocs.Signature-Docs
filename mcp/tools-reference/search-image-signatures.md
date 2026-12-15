@@ -7,7 +7,7 @@ description: "The search_image_signatures MCP tool finds embedded image signatur
 keywords: search_image_signatures MCP, find logo stamp in PDF, image signature extraction, base64 PNG signature MCP
 productName: GroupDocs.Signature MCP Server
 generated: true
-serverVersion: 26.12.1
+serverVersion: 26.12.2
 toc: True
 ---
 

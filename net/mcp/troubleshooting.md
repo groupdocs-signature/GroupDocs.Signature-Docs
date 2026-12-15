@@ -4,8 +4,8 @@ url: signature/net/mcp/troubleshooting
 title: Troubleshooting (.NET)
 linkTitle: Troubleshooting
 weight: 9
-description: "Fixes for problems specific to the .NET build of the GroupDocs.Signature MCP server — dnx not found, missing libgdiplus on Linux and macOS, cold NuGet cache on first launch, and Docker errors."
-keywords: dnx command not found, libgdiplus not found error, .NET 10 SDK MCP server, MCP server first launch timeout, docker daemon not reachable
+description: "Fixes for problems specific to the .NET build of the GroupDocs.Signature MCP server — dnx not found, missing fonts on Linux, cold NuGet cache on first launch, and Docker errors."
+keywords: dnx command not found, font was not found error, libgdiplus not found error, .NET 10 SDK MCP server, MCP server first launch timeout, docker daemon not reachable
 productName: GroupDocs.Signature MCP Server for .NET
 toc: True
 ---
@@ -25,19 +25,22 @@ Check with `dotnet --version` (expect 10.x) and `dnx --help`.
 Your AI client has its own `PATH`, which may differ from your terminal's — a GUI client launched from the desktop often does not see a `PATH` set in your shell profile. If `dnx` works in the terminal but the client reports it missing, that mismatch is the reason; use an absolute command path in the client entry, or launch the client from a terminal.
 {{< /alert >}}
 
-## `DllNotFoundException: libgdiplus`
+## Missing fonts on Linux
 
-On Linux and macOS in the NuGet channel, the engine needs native graphics libraries that are not installed by default:
+The engine draws signature text, QR codes and barcodes with the fonts installed on the machine. Without fonts, signing fails with `Font ... was not found` in the tool response. In the NuGet channel on Linux, install fontconfig and fonts:
 
 ```bash
 # Linux (Debian/Ubuntu)
-sudo apt-get install -y --no-install-recommends \
-  libgdiplus libfontconfig1 ttf-mscorefonts-installer
-# macOS
-brew install mono-libgdiplus
+sudo apt-get install -y fontconfig ttf-mscorefonts-installer
 ```
 
-Or switch to the **Docker channel**, where every native dependency is already inside the image — this is why Docker is the recommended default on Linux and macOS. See [Install on Linux]({{< ref "signature/net/mcp/linux-installation.md" >}}) / [Install on macOS]({{< ref "signature/net/mcp/macos-installation.md" >}}).
+Windows needs nothing, and macOS needs nothing for Latin text. For Chinese, Japanese or Korean text, install a CJK font (for example `fonts-noto-cjk`) and name it in the `sign` tool's `font` parameter.
+
+Or switch to the **Docker channel**, where fontconfig and the fonts are already inside the image — this is why Docker is the recommended default on Linux and macOS. See [Install on Linux]({{< ref "signature/net/mcp/linux-installation.md" >}}) / [Install on macOS]({{< ref "signature/net/mcp/macos-installation.md" >}}).
+
+## `DllNotFoundException: libgdiplus`
+
+Since 26.12.1 the server does not use `libgdiplus`. This error comes from an older version: update the server, or pin 26.12.2 or later if your configuration pins a version (see [Pinning a version](#pinning-a-version)).
 
 ## `Permission denied` when saving into a mounted folder (Docker on Linux)
 
@@ -59,7 +62,7 @@ Start Docker Desktop (or `dockerd`). The installer's preflight detects this **be
 
 ## Pinning a version
 
-`dnx GroupDocs.Signature.Mcp --yes` resolves the latest stable release on every launch. For shared or committed configurations, pin it — `dnx GroupDocs.Signature.Mcp@26.12.1 --yes`, or the image tag `:26.12.1` instead of `:latest`.
+`dnx GroupDocs.Signature.Mcp --yes` resolves the latest stable release on every launch. For shared or committed configurations, pin it — `dnx GroupDocs.Signature.Mcp@26.12.2 --yes`, or the image tag `:26.12.2` instead of `:latest`.
 
 ## Verifying an installation end-to-end
 

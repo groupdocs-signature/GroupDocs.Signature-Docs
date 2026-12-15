@@ -1,6 +1,6 @@
 {
-  "serverVersion": "26.12.1",
-  "capturedFrom": "GroupDocs.Signature.Mcp@26.12.1",
+  "serverVersion": "26.12.2",
+  "capturedFrom": "GroupDocs.Signature.Mcp@26.12.2",
   "tools": [
     {
       "name": "sign",

@@ -9,7 +9,11 @@ productName: GroupDocs.Signature MCP Server
 toc: True
 ---
 
-Every published release of the GroupDocs.Signature MCP server, newest first. The latest is **26.12.1**. Each version heading opens its GitHub release with the full notes; the source of this page is the [changelog](https://github.com/groupdocs-signature/GroupDocs.Signature.Mcp/tree/master/changelog) of the server repository.
+Every published release of the GroupDocs.Signature MCP server, newest first. The latest is **26.12.2**. Each version heading opens its GitHub release with the full notes; the source of this page is the [changelog](https://github.com/groupdocs-signature/GroupDocs.Signature.Mcp/tree/master/changelog) of the server repository.
+
+## [26.12.2](https://github.com/groupdocs-signature/GroupDocs.Signature.Mcp/releases/tag/26.12.2)
+
+* engine 26.12.1
 
 ## [26.12.1](https://github.com/groupdocs-signature/GroupDocs.Signature.Mcp/releases/tag/26.12.1)
 

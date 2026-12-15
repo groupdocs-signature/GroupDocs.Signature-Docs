@@ -7,7 +7,7 @@ description: "The search_barcodes MCP tool finds barcode signatures in a documen
 keywords: search_barcodes MCP, read barcode from PDF, extract barcode data AI agent, Code128 EAN document search
 productName: GroupDocs.Signature MCP Server
 generated: true
-serverVersion: 26.12.1
+serverVersion: 26.12.2
 toc: True
 ---
 

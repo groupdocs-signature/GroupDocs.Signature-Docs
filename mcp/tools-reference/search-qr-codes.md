@@ -7,7 +7,7 @@ description: "The search_qr_codes MCP tool finds QR code signatures in a documen
 keywords: search_qr_codes MCP, read QR code from PDF AI, extract QR data document, QR code signature search
 productName: GroupDocs.Signature MCP Server
 generated: true
-serverVersion: 26.12.1
+serverVersion: 26.12.2
 toc: True
 ---
 

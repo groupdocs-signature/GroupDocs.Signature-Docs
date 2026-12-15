@@ -7,7 +7,7 @@ description: "The search_text_signatures MCP tool finds embedded text signatures
 keywords: search_text_signatures MCP, find stamps in PDF, text signature search document, embedded labels MCP
 productName: GroupDocs.Signature MCP Server
 generated: true
-serverVersion: 26.12.1
+serverVersion: 26.12.2
 toc: True
 ---
 

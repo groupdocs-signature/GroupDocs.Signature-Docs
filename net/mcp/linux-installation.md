@@ -4,7 +4,7 @@ url: signature/net/mcp/linux-installation
 title: Install on Linux
 weight: 3
 description: "Install the GroupDocs.Signature MCP server on Linux with the setup bootstrapper (PowerShell plus Docker, or the .NET 10 SDK and its native libraries) and the guided installer."
-keywords: install MCP server Linux, MCP server Ubuntu, libgdiplus MCP error, self-hosted document signature Linux
+keywords: install MCP server Linux, MCP server Ubuntu, font not found MCP error, self-hosted document signature Linux
 productName: GroupDocs.Signature MCP Server for .NET
 toc: True
 ---
@@ -24,11 +24,10 @@ pwsh ./install-groupdocs-mcp.ps1 -Interactive
 
 * **Always:** PowerShell 7 (`pwsh`) — runs the installer scripts.
 * **Docker channel (recommended):** docker engine (`sudo apt-get install -y docker.io`); the script adds you to the `docker` group — **log out/in** (or `newgrp docker`) before the first run.
-* **NuGet channel:** .NET 10 SDK (`sudo apt-get install -y dotnet-sdk-10.0`) plus native graphics dependencies:
+* **NuGet channel:** .NET 10 SDK (`sudo apt-get install -y dotnet-sdk-10.0`) plus fontconfig and fonts. Since 26.12.1 the server does not need `libgdiplus`.
 
 ```bash
-sudo apt-get install -y --no-install-recommends \
-  libgdiplus libfontconfig1 ttf-mscorefonts-installer
+sudo apt-get install -y fontconfig ttf-mscorefonts-installer
 ```
 
 ## Install
@@ -48,7 +47,7 @@ docker run --rm -i --user "$(id -u):$(id -g)" \
   -v $(pwd)/documents:/data \
   ghcr.io/groupdocs-signature/signature-net-mcp:latest
 
-# NuGet channel (requires .NET 10 SDK + the native deps above):
+# NuGet channel (requires .NET 10 SDK + the fonts above):
 dnx GroupDocs.Signature.Mcp --yes
 ```
 
@@ -66,7 +65,8 @@ A passing run completes the MCP handshake (nine tools listed) and — when a doc
 
 ## Linux-specific troubleshooting
 
-* **`DllNotFoundException: libgdiplus`** in tool responses — the NuGet-channel native deps are missing; run the `apt-get install` line above, or switch to the docker channel where they are bundled.
+* **`Font ... was not found`** in tool responses: the NuGet channel has no fonts; run the `apt-get install` line above, or switch to the docker channel where they are bundled. For Chinese, Japanese or Korean text, install a CJK font (for example `fonts-noto-cjk`) and name it in the `sign` tool's `font` parameter.
+* **`DllNotFoundException: libgdiplus`**: the server is older than 26.12.1; update it.
 * **`docker: permission denied`** — your user is not in the `docker` group yet; `newgrp docker` or re-login.
 * **`Permission denied` when the server saves into the mounted folder** — the container runs as uid 1654; add `--user "$(id -u):$(id -g)"` (numbers in JSON configs).
 * **Fonts look wrong in signed documents** — install `ttf-mscorefonts-installer` (the setup script pre-accepts its EULA via debconf).

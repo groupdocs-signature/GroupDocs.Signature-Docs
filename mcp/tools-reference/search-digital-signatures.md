@@ -7,7 +7,7 @@ description: "The search_digital_signatures MCP tool returns certificate details
 keywords: search_digital_signatures MCP, read certificate details PDF, who signed this document, digital signature audit MCP
 productName: GroupDocs.Signature MCP Server
 generated: true
-serverVersion: 26.12.1
+serverVersion: 26.12.2
 toc: True
 ---
 

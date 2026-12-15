@@ -7,7 +7,7 @@ description: "The verify MCP tool checks the signatures in a document and return
 keywords: verify MCP tool, verify document signature AI, check if document is signed, validate digital signature MCP
 productName: GroupDocs.Signature MCP Server
 generated: true
-serverVersion: 26.12.1
+serverVersion: 26.12.2
 toc: True
 ---
 

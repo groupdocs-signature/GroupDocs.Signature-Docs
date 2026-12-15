@@ -32,7 +32,8 @@ These are properties of the build you run rather than of MCP, so the fixes live 
 | Symptom | Where the fix is |
 |---|---|
 | `dnx: command not found` | [.NET troubleshooting]({{< ref "signature/net/mcp/troubleshooting.md" >}}#dnx-command-not-found) — `dnx` ships inside the .NET 10 SDK |
-| `DllNotFoundException: libgdiplus` on Linux/macOS | [.NET troubleshooting]({{< ref "signature/net/mcp/troubleshooting.md" >}}#dllnotfoundexception-libgdiplus) — install the native graphics libraries, or use the Docker image |
+| `Font ... was not found` on Linux | [.NET troubleshooting]({{< ref "signature/net/mcp/troubleshooting.md" >}}#missing-fonts-on-linux): install fontconfig and fonts, or use the Docker image |
+| `DllNotFoundException: libgdiplus` on Linux/macOS | [.NET troubleshooting]({{< ref "signature/net/mcp/troubleshooting.md" >}}#dllnotfoundexception-libgdiplus): the server is older than 26.12.1; update it |
 | "docker daemon not reachable" | [.NET troubleshooting]({{< ref "signature/net/mcp/troubleshooting.md" >}}#docker-daemon-not-reachable) — start Docker Desktop or `dockerd` |
 
 ## The agent says a file does not exist

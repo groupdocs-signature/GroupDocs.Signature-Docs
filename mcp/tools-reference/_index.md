@@ -7,11 +7,11 @@ description: "Complete reference of every tool the GroupDocs.Signature MCP serve
 keywords: MCP tools list document signing, sign MCP tool parameters, verify signature MCP, search QR codes MCP, MCP tools reference
 productName: GroupDocs.Signature MCP Server
 generated: true
-serverVersion: 26.12.1
+serverVersion: 26.12.2
 toc: True
 ---
 
-Complete reference of every tool the GroupDocs.Signature MCP server exposes to AI agents, with parameters, example prompts, and results. Captured from a live `tools/list` call against server version **26.12.1** (raw capture: `tools-list.generated.json` in this section's source).
+Complete reference of every tool the GroupDocs.Signature MCP server exposes to AI agents, with parameters, example prompts, and results. Captured from a live `tools/list` call against server version **26.12.2** (raw capture: `tools-list.generated.json` in this section's source).
 
 | Tool | What it does |
 |---|---|

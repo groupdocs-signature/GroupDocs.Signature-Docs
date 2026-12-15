@@ -7,7 +7,7 @@ description: "The get_document_info MCP tool returns file type, page count, size
 keywords: get_document_info MCP, MCP document info tool, page count before signing, ai agent inspect document
 productName: GroupDocs.Signature MCP Server
 generated: true
-serverVersion: 26.12.1
+serverVersion: 26.12.2
 toc: True
 ---
 

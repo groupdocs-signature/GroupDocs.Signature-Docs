@@ -86,7 +86,7 @@ Exact config blocks for every client: [Register in AI clients]({{< ref "signatur
 
 | | Docker (recommended) | NuGet (`dnx`) |
 |---|---|---|
-| Prerequisites | Docker only | .NET 10 SDK (+ `libgdiplus` on Linux/macOS) |
+| Prerequisites | Docker only | .NET 10 SDK (+ fontconfig and fonts on Linux) |
 | Native dependencies | bundled in the image | installed by you (or the setup script) |
 | Package | `ghcr.io/groupdocs-signature/signature-net-mcp` | `GroupDocs.Signature.Mcp` on NuGet |
 | Architectures | linux/amd64 + linux/arm64 (Apple Silicon native) | any OS with .NET 10 |
