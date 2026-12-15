@@ -28,7 +28,7 @@ That matters because the habitual approach is decrypt, sign, re-encrypt. For the
 Every example below is a complete script. The examples sign `protected.pdf`, a one-page PDF opened with the user password `1234567890`, with a QR code, and the last one reads the signature back through that password. The comparison tables below are about behaviour and cost - what each path needs, what it writes, and how it reports failure - not benchmarks.
 
 **Prerequisites:**
-- Python 3 with `groupdocs-signature-net==26.10.0`
+- Python 3 with `groupdocs-signature-net==26.12.0`
 - A PDF protected with a user password; the sample `protected.pdf` opens with `1234567890`
 
 ## Quick Decision Matrix
