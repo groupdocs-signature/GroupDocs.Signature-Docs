@@ -238,7 +238,7 @@ When you are done, deactivate the virtual environment by running `deactivate` or
 
 ## Apply a License
 
-Set the `GROUPDOCS_LIC_PATH` environment variable to the full path of your license file, and the license is applied automatically when `groupdocs.signature` is imported. No code is needed. Alternatively, apply it in code once, before any other call:
+Set the `GROUPDOCS_LIC_PATH` environment variable to the full path of your license file, and the license is applied automatically at the first call into the library. No code is needed. Alternatively, apply it in code once, before any other call:
 
 ```python
 from groupdocs.signature import License

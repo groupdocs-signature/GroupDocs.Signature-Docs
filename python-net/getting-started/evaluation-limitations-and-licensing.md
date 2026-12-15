@@ -4,8 +4,8 @@ url: signature/python-net/licensing
 title: Evaluation Limitations and Licensing
 linkTitle: Licensing
 weight: 6
-description: "GroupDocs.Signature for Python via .NET offers a Free Trial and a 30-day Temporary License for evaluation. Learn the evaluation limitations and how to apply a license from an environment variable, a file, a stream, or metered keys."
-keywords: free signature, license, temporary license, evaluation, trial, metered, GROUPDOCS_LIC_PATH, signature, API
+description: "GroupDocs.Signature for Python via .NET offers a Free Trial and a 30-day Temporary License for evaluation. Learn the evaluation limitations, which licenses work, how to apply one from an environment variable, a file, a stream, or metered keys, and what happens when a license cannot be applied."
+keywords: free signature, license, temporary license, evaluation, trial, metered, GROUPDOCS_LIC_PATH, LicenseError, subscription, signature, API
 productName: GroupDocs.Signature for Python via .NET
 hideChildren: False
 toc: True
@@ -28,13 +28,22 @@ The evaluation version is the same package as the licensed one: it becomes fully
 | Operation | Limitation |
 | --- | --- |
 | Every operation | Documents with more than two pages are not processed. Signing, searching, verifying, previewing, or reading document information raises `GroupDocsSignatureException` with the message "The number of pages cannot exceed 2 in a trial version". |
-| Sign | An evaluation line ("Created with evaluation version of GroupDocs.Signature") is added to every page of the signed document. |
-| Search | Found signatures report masked values. A text signature's text is replaced by the evaluation notice, and a barcode or QR code value keeps only its first six characters, followed by an evaluation notice. |
+| Sign | An evaluation line ("Created with evaluation version of GroupDocs.Signature") is added to the top of every page of the signed document, and barcode and QR code images carry a diagonal evaluation mark. |
+| Search | Found signatures report masked values. A text signature's text is replaced by the evaluation line, and a barcode or QR code value keeps only its first part: the rest is replaced by asterisks and followed by an evaluation notice (`ABCDEFGHIJKLMN******Recognized by Aspose Barcode Reader evaluation version...` for `ABCDEFGHIJKLMNOPQRST`). |
 | Verify | Text, barcode, and QR code verification compares against the masked values, so it reports `is_valid` as `False` even for a document that carries the expected signature. |
 
 ### Temporary License
 
 To test GroupDocs.Signature without these limitations, request a 30-day Temporary License. For more information, see the [Get a Temporary License](https://purchase.groupdocs.com/temporary-license) page.
+
+## Which Licenses Work
+
+GroupDocs.Signature for Python via .NET accepts:
+
+- a GroupDocs.Signature for Python via .NET license, and
+- a GroupDocs.Signature Product Family license.
+
+A license also covers only the versions released before its subscription ends. The license file is XML, and its `SubscriptionExpiry` element holds that date (`20271231` is 31 December 2027). A version released after it refuses the license and names both dates: "The subscription included in this license allows free upgrades until ..., but this version of the product was released on ...". Renew the subscription, or install a version released before that date.
 
 ## How to Set Up a License
 
@@ -53,7 +62,7 @@ The license can be set more than once per application, but set it only once: eac
 
 ### Set an Environment Variable
 
-Set the `GROUPDOCS_LIC_PATH` environment variable to the full path of the license file. The license is then applied automatically when `groupdocs.signature` is imported, and your code needs no license call at all. The variable may also hold an HTTPS URL: the license is downloaded once and cached in the system's temporary folder.
+Set the `GROUPDOCS_LIC_PATH` environment variable to the full path of the license file. The license is then applied automatically at the first call into the library, so a variable set after `import groupdocs.signature` still counts, and your code needs no license call at all. The variable may also hold an HTTPS URL: the license is downloaded once and cached in the system's temporary folder.
 
 {{< tabs "set-license-env-var">}}
 {{< tab "Windows (Command Prompt)" >}}
@@ -79,7 +88,7 @@ export GROUPDOCS_LIC_PATH="/path/to/GroupDocs.Signature.lic"
 {{< /tabs >}}
 
 {{< alert style="warning" >}}
-A missing or unreadable file in `GROUPDOCS_LIC_PATH` does not raise an error, because a license problem must not break the import. The library then runs in evaluation mode. If outputs still carry the evaluation line, check the path.
+A license in `GROUPDOCS_LIC_PATH` that cannot be applied raises `LicenseError` (`from groupdocs.signature import LicenseError`) at the first call into the library, and at every call after it until a license is applied. Its message names the variable, the file, and the reason, such as "the file does not exist" or "The license is not valid for this product.". The import itself never fails. To run in evaluation mode instead, with one `LicenseWarning`, set `GROUPDOCS_LIC_STRICT=0`.
 {{< /alert >}}
 
 ### Set License from a File
@@ -112,7 +121,17 @@ if __name__ == "__main__":
 {{< /tabs >}}
 
 {{< alert style="warning" >}}
-`set_license` raises `GroupDocsSignatureException` ("License file not found") when the file does not exist. It does not validate the file's contents, though: a damaged or wrong license file is accepted without an error, and the library stays in evaluation mode. To confirm that a license works, sign a test document and check that no evaluation line appears on its pages.
+`set_license` raises when the license cannot be applied, with the reason as the message:
+
+| Message | Cause |
+| --- | --- |
+| License file not found | The file does not exist. |
+| The license is not valid for this product. | The license is for another product (see [Which Licenses Work](#which-licenses-work)). |
+| The subscription included in this license allows free upgrades until ... | The subscription ended before this version was released. |
+| Invalid license signature | The license file was modified. |
+| The license file is not valid XML | The file is not a license file. |
+
+A license that is applied removes every evaluation limitation.
 {{< /alert >}}
 
 ### Set License from a Stream

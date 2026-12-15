@@ -34,12 +34,14 @@ Text, barcode, QR code, image, and digital signatures on PDF and Office document
 
 **Signed pages carry "Created with evaluation version of GroupDocs.Signature"**, **search reports an evaluation notice instead of a signature's text**, or **verification returns `is_valid = False` for a document that carries the expected signature**: these are the other evaluation limits. Apply a license to remove them.
 
-**The license is set, but outputs still carry the evaluation line**: the license was not applied, and no error tells you so.
+**`LicenseError` at the first call, or an exception from `License().set_license()`**: the license cannot be applied, and the message says why.
 
-- A missing or unreadable file in `GROUPDOCS_LIC_PATH` does not raise an error, because a license problem must not break the import. Check the path, and in Docker check the volume mount.
-- `License().set_license(path)` raises `GroupDocsSignatureException` ("License file not found") only when the file does not exist. A damaged or wrong license file is accepted without an error.
+- "License file not found", or "the file does not exist" for `GROUPDOCS_LIC_PATH`: check the path, and in Docker check the volume mount.
+- "The license is not valid for this product.": the license is for another product. Use a GroupDocs.Signature for Python via .NET or a GroupDocs.Signature Product Family license.
+- "The subscription included in this license allows free upgrades until ...": the subscription ended before this version was released. Renew it, or install a version released before that date.
+- "Invalid license signature" or "The license file is not valid XML": the file was modified, or is not a license file.
 
-To confirm that a license works, sign a test document and check that no evaluation line appears on its pages. See [Evaluation Limitations and Licensing]({{< ref "signature/python-net/getting-started/evaluation-limitations-and-licensing.md" >}}).
+To run in evaluation mode instead, set `GROUPDOCS_LIC_STRICT=0`: the failure becomes one `LicenseWarning`. See [Evaluation Limitations and Licensing]({{< ref "signature/python-net/getting-started/evaluation-limitations-and-licensing.md" >}}).
 
 ## Installation
 

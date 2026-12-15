@@ -141,7 +141,7 @@ Run the application in evaluation mode, mounting the output folder:
 docker run --rm -v "${PWD}/output:/app/output" groupdocs-signature-net:basic-example
 ```
 
-To run it with a license, mount the folder that holds the license file and point `GROUPDOCS_LIC_PATH` at it. The license is applied automatically when `groupdocs.signature` is imported:
+To run it with a license, mount the folder that holds the license file and point `GROUPDOCS_LIC_PATH` at it. The license is applied automatically at the first call into the library:
 
 ```bash
 docker run --rm \
@@ -173,7 +173,7 @@ The app prints `Signatures added: 1. File saved at output/signed_sample.pdf`, an
 - **"The type initializer for 'Gdip' threw an exception"**: install `libgdiplus`.
 - **"Font Times New Roman was not found"** or **"Font Arial was not found"**: install `ttf-mscorefonts-installer` and run `fc-cache -f`, or set the signature's font to a font that is installed in the image. [How to Sign PDFs in a Linux Container]({{< ref "signature/python-net/use-cases/signing-documents-linux-container-fonts.md" >}}) covers fonts in depth.
 - **"Package 'ttf-mscorefonts-installer' has no installation candidate"**: enable the `contrib` component on Debian, or `multiverse` on Ubuntu (`add-apt-repository -y multiverse`).
-- **"The number of pages cannot exceed 2 in a trial version"**: the license was not applied. Check the mount and the `GROUPDOCS_LIC_PATH` value. A missing license file does not raise an error; the library just stays in evaluation mode.
+- **"The number of pages cannot exceed 2 in a trial version"**: the license was not applied. Check that `GROUPDOCS_LIC_PATH` is passed to the container. A license file that `GROUPDOCS_LIC_PATH` names but the container cannot see raises `LicenseError` instead ("... could not be applied: the file does not exist"); check the mount.
 
 ### Exceptions
 
