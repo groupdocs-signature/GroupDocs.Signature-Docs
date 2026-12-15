@@ -157,8 +157,8 @@ if __name__ == "__main__":
 {{< /tab >}}
 {{< tab "generate-document-preview-from-stream.txt" >}}  
 ```text
-Page 1: 276044 bytes of JPEG
-Page 2: 224194 bytes of JPEG
+Page 1: 276092 bytes of JPEG
+Page 2: 224242 bytes of JPEG
 ```
 [Download full output](/signature/python-net/_output_files/developer-guide/basic-usage/generate-document-pages-preview/generate_document_preview_from_stream/generate-document-preview-from-stream.txt)
 {{< /tab >}}
@@ -263,7 +263,7 @@ preview_page_2_150dpi.jpg (425 KB)
 
 You may easily run the code above and see the feature in action in our GitHub examples:
 
-* [GroupDocs.Signature for Python examples, plugins, and showcase](https://github.com/groupdocs-signature/GroupDocs.Signature-for-Python)
+* [GroupDocs.Signature for Python examples, plugins, and showcase](https://github.com/groupdocs-signature/GroupDocs.Signature-for-Python-via-.NET)
 
 
 

@@ -1,2 +1,2 @@
-Page 0: 276044 bytes of JPEG
-Page 1: 224194 bytes of JPEG
+Page 1: 276092 bytes of JPEG
+Page 2: 224242 bytes of JPEG

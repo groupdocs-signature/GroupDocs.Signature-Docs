@@ -80,7 +80,7 @@ if __name__ == "__main__":
 {{< /tab >}}
 {{< tab "qr_code_signature_deleted.pptx" >}}  
 ```text
-Binary file (PPTX, 143 KB)
+Binary file (PPTX, 141 KB)
 ```
 [Download full output](/signature/python-net/_output_files/developer-guide/basic-usage/delete-signatures-from-documents/delete-qr-code-signatures-from-documents/delete_qr_code_signature/qr_code_signature_deleted.pptx)
 {{< /tab >}}

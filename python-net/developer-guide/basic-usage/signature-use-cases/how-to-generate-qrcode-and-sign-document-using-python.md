@@ -103,7 +103,7 @@ The result of signing a document may look like the picture below. Such QR codes 
 
 ![Document signed with an Event QR code](/signature/net/images/signature-use-cases/how-to-generate-barcode-and-sign-document-using-csharp/signed_event.png)
 
-To try signing documents with QR codes for free, you may use the [QR Code Generator](https://products.groupdocs.app/signature/generate/qrcode) Online App.
+To try signing documents with QR codes for free, you may use the [GroupDocs.Signature online apps](https://products.groupdocs.app/signature/family).
 
 ## QR Code image generation in Python
 
@@ -171,7 +171,7 @@ To use the API without evaluation limitations, you can get a free [temporary lic
 ## Conclusion
 
 To sum up, some useful ways of processing documents with QR codes were discussed in this article. Using Python improves the productivity of such actions dramatically.
-In addition, you can use the [QR Code Generator](https://products.groupdocs.app/signature/generate/qrcode) Online App to generate QR codes and/or sign your files with QR codes for free.
+In addition, you can use the [GroupDocs.Signature online apps](https://products.groupdocs.app/signature/family) to sign your files with QR codes for free.
 
 Read the [documentation](https://docs.groupdocs.com/signature/python-net/) to learn how to use GroupDocs.Signature in your Python applications. Also, you may discuss any questions or issues at the [GroupDocs forum](https://forum.groupdocs.com/).
 

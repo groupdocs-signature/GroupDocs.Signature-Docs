@@ -99,7 +99,7 @@ A document signed with a Codabar might look like in the picture below. The Codab
 
 ![A document signed with a Codabar](/signature/net/images/signature-use-cases/how-to-generate-barcode-and-sign-document-using-csharp/signed_codabar.png)
 
-The [Barcode Generator](https://products.groupdocs.app/signature/generate/barcode) Online App provides an opportunity to try document signing with barcodes for free.
+The [GroupDocs.Signature online apps](https://products.groupdocs.app/signature/family) let you try document signing with barcodes for free.
 
 ## Barcode and image generation in Python
 
@@ -168,7 +168,7 @@ In order to use the API without evaluation limitations, you can get a free [temp
 ## Conclusion
 
 To sum up, some useful ways of processing documents and barcodes were discussed in this article. Using Python improves the productivity of such actions dramatically.
-In addition, you can use the [Barcode Generator](https://products.groupdocs.app/signature/generate/barcode) Online App to generate barcodes and/or sign your files with barcodes for free.
+In addition, you can use the [GroupDocs.Signature online apps](https://products.groupdocs.app/signature/family) to sign your files with barcodes for free.
 
 Read the [documentation](https://docs.groupdocs.com/signature/python-net/) to learn how to use GroupDocs.Signature in your Python applications. Also, you may discuss any questions or issues at the [GroupDocs forum](https://forum.groupdocs.com/).
 

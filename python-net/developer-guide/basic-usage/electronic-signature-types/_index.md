@@ -11,7 +11,7 @@ hideChildren: False
 structuredData:
     showOrganization: True
 ---
-[**GroupDocs.Signature for Python**](https://products.groupdocs.com/signature/python) supports a wide range of electronic signature types that are listed below:
+[**GroupDocs.Signature for Python**](https://products.groupdocs.com/signature/python-net/) supports a wide range of electronic signature types that are listed below:
 
 * Barcode signatures
 * Digital signatures based on certificate files
@@ -83,7 +83,7 @@ Each signature type supports various customization options and can be used in co
 
 You may easily run the code above and see the feature in action in our GitHub examples:
 
-* [GroupDocs.Signature for Python examples](https://github.com/groupdocs-signature/GroupDocs.Signature-for-Python)
+* [GroupDocs.Signature for Python examples](https://github.com/groupdocs-signature/GroupDocs.Signature-for-Python-via-.NET)
 
 
 ### Free Online Apps

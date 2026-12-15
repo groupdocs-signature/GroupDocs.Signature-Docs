@@ -85,7 +85,7 @@ if __name__ == "__main__":
 {{< /tab >}}
 {{< tab "signed.png" >}}  
 ```text
-Binary file (PNG, 77 KB)
+Binary file (PNG, 60 KB)
 ```
 [Download full output](/signature/python-net/_output_files/developer-guide/basic-usage/electronic-signature-types/esign-document-with-metadata-signature/esign-image-with-metadata-signature/sign_png/signed.png)
 {{< /tab >}}

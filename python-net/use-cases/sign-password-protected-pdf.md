@@ -174,7 +174,7 @@ if __name__ == "__main__":
 {{< /tab >}}
 {{< tab "signed_original_password.pdf" >}}  
 ```text
-Binary file (PDF, 68 KB)
+Binary file (PDF, 69 KB)
 ```
 [Download full output](/signature/python-net/_output_files/use-cases/sign-password-protected-pdf/sign_protected_pdf_keeping_password/signed_original_password.pdf)
 {{< /tab >}}

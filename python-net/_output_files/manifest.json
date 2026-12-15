@@ -17,14 +17,14 @@
     "type": "file",
     "file": "image_signature_deleted.pptx",
     "path": "developer-guide/basic-usage/delete-signatures-from-documents/delete-image-signatures-from-documents/delete_image_signature/image_signature_deleted.pptx",
-    "preview": "Binary file (PPTX, 142 KB)",
+    "preview": "Binary file (PPTX, 140 KB)",
     "function": "delete_image_signature"
   },
   "developer-guide/basic-usage/delete-signatures-from-documents/delete-qr-code-signatures-from-documents#delete_qr_code_signature": {
     "type": "file",
     "file": "qr_code_signature_deleted.pptx",
     "path": "developer-guide/basic-usage/delete-signatures-from-documents/delete-qr-code-signatures-from-documents/delete_qr_code_signature/qr_code_signature_deleted.pptx",
-    "preview": "Binary file (PPTX, 143 KB)",
+    "preview": "Binary file (PPTX, 141 KB)",
     "function": "delete_qr_code_signature"
   },
   "developer-guide/basic-usage/delete-signatures-from-documents/delete-signatures-of-the-certain-type#delete_signatures_by_type": {
@@ -108,7 +108,7 @@
     "type": "file",
     "file": "signed_image_advanced.pdf",
     "path": "developer-guide/basic-usage/electronic-signature-types/esign-document-with-image-signature/sign_with_image_signature_advanced/signed_image_advanced.pdf",
-    "preview": "Binary file (PDF, 55 KB)",
+    "preview": "Binary file (PDF, 57 KB)",
     "function": "sign_with_image_signature_advanced"
   },
   "developer-guide/basic-usage/electronic-signature-types/esign-document-with-image-signature#sign_with_image_from_stream": {
@@ -122,7 +122,7 @@
     "type": "file",
     "file": "signed.png",
     "path": "developer-guide/basic-usage/electronic-signature-types/esign-document-with-metadata-signature/esign-image-with-metadata-signature/sign_png/signed.png",
-    "preview": "Binary file (PNG, 77 KB)",
+    "preview": "Binary file (PNG, 60 KB)",
     "function": "sign_png"
   },
   "developer-guide/basic-usage/electronic-signature-types/esign-document-with-metadata-signature/esign-pdf-with-metadata-signature#sign_pdf": {
@@ -143,7 +143,7 @@
     "type": "file",
     "file": "signed.ppsx",
     "path": "developer-guide/basic-usage/electronic-signature-types/esign-document-with-metadata-signature/esign-presentation-with-metadata-signature/sign_ppsx/signed.ppsx",
-    "preview": "Binary file (PPSX, 67 KB)",
+    "preview": "Binary file (PPSX, 65 KB)",
     "function": "sign_ppsx"
   },
   "developer-guide/basic-usage/electronic-signature-types/esign-document-with-metadata-signature/esign-spreadsheet-with-metadata-signature#sign_xlsx": {
@@ -185,21 +185,21 @@
     "type": "file",
     "file": "signed_qr_code_advanced.pdf",
     "path": "developer-guide/basic-usage/electronic-signature-types/esign-document-with-qr-code-signature/sign_with_qr_code_signature_advanced/signed_qr_code_advanced.pdf",
-    "preview": "Binary file (PDF, 102 KB)",
+    "preview": "Binary file (PDF, 103 KB)",
     "function": "sign_with_qr_code_signature_advanced"
   },
   "developer-guide/basic-usage/electronic-signature-types/esign-document-with-stamp-signature#sign_with_stamp_signature": {
     "type": "file",
     "file": "signed_stamp.docx",
     "path": "developer-guide/basic-usage/electronic-signature-types/esign-document-with-stamp-signature/sign_with_stamp_signature/signed_stamp.docx",
-    "preview": "Binary file (DOCX, 55 KB)",
+    "preview": "Binary file (DOCX, 56 KB)",
     "function": "sign_with_stamp_signature"
   },
   "developer-guide/basic-usage/electronic-signature-types/esign-document-with-stamp-signature#sign_with_stamp_signature_advanced": {
     "type": "file",
     "file": "signed_stamp_advanced.docx",
     "path": "developer-guide/basic-usage/electronic-signature-types/esign-document-with-stamp-signature/sign_with_stamp_signature_advanced/signed_stamp_advanced.docx",
-    "preview": "Binary file (DOCX, 62 KB)",
+    "preview": "Binary file (DOCX, 63 KB)",
     "function": "sign_with_stamp_signature_advanced"
   },
   "developer-guide/basic-usage/electronic-signature-types/esign-document-with-text-signature#sign_with_text_signature": {
@@ -213,7 +213,7 @@
     "type": "file",
     "file": "signed_text_advanced.pdf",
     "path": "developer-guide/basic-usage/electronic-signature-types/esign-document-with-text-signature/sign_with_text_signature_advanced/signed_text_advanced.pdf",
-    "preview": "Binary file (PDF, 53 KB)",
+    "preview": "Binary file (PDF, 51 KB)",
     "function": "sign_with_text_signature_advanced"
   },
   "developer-guide/basic-usage/generate-document-pages-preview#generate_document_preview": {
@@ -221,23 +221,23 @@
     "file": "generate-document-preview-outputs.zip",
     "path": "developer-guide/basic-usage/generate-document-pages-preview/generate_document_preview/generate-document-preview-outputs.zip",
     "contents": [
-      "preview_page_0.png",
-      "preview_page_1.png"
+      "preview_page_1.png",
+      "preview_page_2.png"
     ],
-    "preview": "preview_page_0.png (75 KB)\npreview_page_1.png (64 KB)",
+    "preview": "preview_page_1.png (75 KB)\npreview_page_2.png (64 KB)",
     "function": "generate_document_preview"
   },
   "developer-guide/basic-usage/generate-document-pages-preview#generate_document_preview_from_stream": {
     "type": "text",
     "file": "generate-document-preview-from-stream.txt",
     "path": "developer-guide/basic-usage/generate-document-pages-preview/generate_document_preview_from_stream/generate-document-preview-from-stream.txt",
-    "preview": "Page 0: 276044 bytes of JPEG\nPage 1: 224194 bytes of JPEG",
+    "preview": "Page 1: 276092 bytes of JPEG\nPage 2: 224242 bytes of JPEG",
     "function": "generate_document_preview_from_stream"
   },
   "developer-guide/basic-usage/generate-document-pages-preview#generate_document_preview_of_selected_pages": {
     "type": "file",
-    "file": "preview_page_1.png",
-    "path": "developer-guide/basic-usage/generate-document-pages-preview/generate_document_preview_of_selected_pages/preview_page_1.png",
+    "file": "preview_page_2.png",
+    "path": "developer-guide/basic-usage/generate-document-pages-preview/generate_document_preview_of_selected_pages/preview_page_2.png",
     "preview": "Binary file (PNG, 64 KB)",
     "function": "generate_document_preview_of_selected_pages"
   },
@@ -246,17 +246,17 @@
     "file": "generate-document-preview-with-resolution-outputs.zip",
     "path": "developer-guide/basic-usage/generate-document-pages-preview/generate_document_preview_with_resolution/generate-document-preview-with-resolution-outputs.zip",
     "contents": [
-      "preview_page_0_150dpi.jpg",
-      "preview_page_1_150dpi.jpg"
+      "preview_page_1_150dpi.jpg",
+      "preview_page_2_150dpi.jpg"
     ],
-    "preview": "preview_page_0_150dpi.jpg (495 KB)\npreview_page_1_150dpi.jpg (425 KB)",
+    "preview": "preview_page_1_150dpi.jpg (495 KB)\npreview_page_2_150dpi.jpg (425 KB)",
     "function": "generate_document_preview_with_resolution"
   },
   "developer-guide/basic-usage/generate-signatures-preview#generate_signature_preview_to_file": {
     "type": "file",
     "file": "text_signature.png",
     "path": "developer-guide/basic-usage/generate-signatures-preview/generate_signature_preview_to_file/text_signature.png",
-    "preview": "Binary file (PNG, 983 bytes)",
+    "preview": "Binary file (PNG, 1 KB)",
     "function": "generate_signature_preview_to_file"
   },
   "developer-guide/basic-usage/generate-signatures-preview#generate_signature_preview_to_memory": {
@@ -569,7 +569,7 @@
     "type": "file",
     "file": "signed_original_password.pdf",
     "path": "use-cases/sign-password-protected-pdf/sign_protected_pdf_keeping_password/signed_original_password.pdf",
-    "preview": "Binary file (PDF, 68 KB)",
+    "preview": "Binary file (PDF, 69 KB)",
     "function": "sign_protected_pdf_keeping_password"
   },
   "use-cases/sign-password-protected-pdf#sign_protected_pdf_with_new_password": {

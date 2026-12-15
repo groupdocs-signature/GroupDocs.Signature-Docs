@@ -108,7 +108,7 @@ if __name__ == "__main__":
 {{< /tab >}}
 {{< tab "signed_stamp.docx" >}}  
 ```text
-Binary file (DOCX, 55 KB)
+Binary file (DOCX, 56 KB)
 ```
 [Download full output](/signature/python-net/_output_files/developer-guide/basic-usage/electronic-signature-types/esign-document-with-stamp-signature/sign_with_stamp_signature/signed_stamp.docx)
 {{< /tab >}}
@@ -175,7 +175,7 @@ if __name__ == "__main__":
 {{< /tab >}}
 {{< tab "signed_stamp_advanced.docx" >}}  
 ```text
-Binary file (DOCX, 62 KB)
+Binary file (DOCX, 63 KB)
 ```
 [Download full output](/signature/python-net/_output_files/developer-guide/basic-usage/electronic-signature-types/esign-document-with-stamp-signature/sign_with_stamp_signature_advanced/signed_stamp_advanced.docx)
 {{< /tab >}}

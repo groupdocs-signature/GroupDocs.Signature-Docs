@@ -111,7 +111,7 @@ if __name__ == "__main__":
 {{< /tab >}}
 {{< tab "text_signature.png" >}}  
 ```text
-Binary file (PNG, 983 bytes)
+Binary file (PNG, 1 KB)
 ```
 [Download full output](/signature/python-net/_output_files/developer-guide/basic-usage/generate-signatures-preview/generate_signature_preview_to_file/text_signature.png)
 {{< /tab >}}
@@ -220,7 +220,7 @@ qr_code.gif (4 KB)
 
 You may easily run the code above and see the feature in action in our GitHub examples:
 
-* [GroupDocs.Signature for Python examples, plugins, and showcase](https://github.com/groupdocs-signature/GroupDocs.Signature-for-Python)
+* [GroupDocs.Signature for Python examples, plugins, and showcase](https://github.com/groupdocs-signature/GroupDocs.Signature-for-Python-via-.NET)
 
 
 

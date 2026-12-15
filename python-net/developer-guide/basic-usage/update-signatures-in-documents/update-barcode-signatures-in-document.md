@@ -109,6 +109,6 @@ You may easily run the code above and see the feature in action in our GitHub ex
 
 Along with the full-featured Python library, we provide simple but powerful free online apps.
 
-To generate barcodes and/or sign your files with barcodes for free, you can use the [Barcode Generator](https://products.groupdocs.app/signature/generate/barcode) online app.
+To sign your files with barcodes for free, you can use the [GroupDocs.Signature online apps](https://products.groupdocs.app/signature/family): choose Barcode as the signature type.
 
 To sign PDF, Word, Excel, PowerPoint, and other documents you can use the other online apps from the **[GroupDocs.Signature App Product Family](https://products.groupdocs.app/signature/family)**.

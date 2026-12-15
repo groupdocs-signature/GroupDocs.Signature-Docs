@@ -159,7 +159,7 @@ if __name__ == "__main__":
 {{< /tab >}}
 {{< tab "signed_text_advanced.pdf" >}}  
 ```text
-Binary file (PDF, 53 KB)
+Binary file (PDF, 51 KB)
 ```
 [Download full output](/signature/python-net/_output_files/developer-guide/basic-usage/electronic-signature-types/esign-document-with-text-signature/sign_with_text_signature_advanced/signed_text_advanced.pdf)
 {{< /tab >}}
