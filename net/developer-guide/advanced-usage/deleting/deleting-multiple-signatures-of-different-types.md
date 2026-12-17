@@ -38,7 +38,7 @@ Please be aware that [Delete](https://reference.groupdocs.com/signature/net/grou
 * there was an error occurred while deleting signature in the document;
 * the signature type does not support deletion: in PDF documents, form-field and metadata signatures. Digital signatures can be deleted; see [Delete digital signatures]({{< ref "signature/net/developer-guide/basic-usage/delete-signatures-from-documents/delete-digital-signatures-from-documents.md" >}}).
 
-Here are the steps to delete multiple signature in the document with GroupDocs.Signature:
+Here are the steps to delete multiple signatures in the document with GroupDocs.Signature:
 
 * Create new instance of [Signature](https://reference.groupdocs.com/signature/net/groupdocs.signature/signature) class and pass source document path as a constructor parameter;
 * Instantiate one or several Search options with desired properties;
