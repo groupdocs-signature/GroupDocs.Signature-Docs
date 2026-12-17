@@ -167,9 +167,11 @@ foreach (BarcodeSignature code in found)
 }
 ```
 
-`EncodeType.TypeName` reports the symbology that was detected and `Text` the decoded content,
-check digit included. A receiving system usually needs both: a code that decodes to the right
-digits but as the wrong symbology will still be rejected downstream.
+`EncodeType.TypeName` reports the symbology that was detected and `Text` the data as it was passed
+in - for EAN-13, UPC-A and ITF-14 that is without the check digit, which the library computes and
+prints in the readable line rather than returning here. A receiving system usually needs both
+values: a code that decodes to the right digits but as the wrong symbology is still rejected
+downstream.
 
 ## Side-by-Side Feature Comparison
 
@@ -199,10 +201,10 @@ count drifts the moment a template gains a page, which is why method 3 reads
 
 ## Which method should you implement first?
 
-The reader. Methods 1 to 4 are variations on placing an option, and their mistakes are visible in
-the output. Method 5 is what tells you the code you drew decodes as the symbology and digits you
-intended, including the check digit the library added, and that is the thing nobody can confirm
-by looking at a page.
+The reader. Methods 1 to 4 place an option; their mistakes show in the output. Method 5 tells you
+the code decodes as the symbology and digits you intended, which nobody can confirm by eye. The
+check digit is not in that answer: the library prints it under the bars and the search returns
+what you passed in, so a printed page stays the final check.
 
 ## Real-World Use Cases
 
