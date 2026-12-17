@@ -4,7 +4,7 @@ url: signature/python-net/getting-started/troubleshooting
 title: Troubleshooting
 weight: 9
 description: "Common issues you may face while signing documents with GroupDocs.Signature for Python via .NET, and how to solve them: ICU, fonts, libgdiplus in older versions, evaluation limits, licensing, and installation."
-keywords: GroupDocs.Signature, troubleshooting, known issues, errors, ICU, libgdiplus, Gdip, fonts, Times New Roman, ttf-mscorefonts-installer, evaluation, license, pip, docker
+keywords: GroupDocs.Signature, troubleshooting, known issues, errors, GLIBC_2.38, ICU, libgdiplus, Gdip, fonts, Times New Roman, ttf-mscorefonts-installer, evaluation, license, pip, docker
 productName: GroupDocs.Signature for Python via .NET
 hideChildren: False
 toc: True
@@ -44,6 +44,8 @@ To run in evaluation mode instead, set `GROUPDOCS_LIC_STRICT=0`: the failure bec
 - pip must be 20.3 or newer to recognize the wheel tags: run `python -m pip install --upgrade pip` (on Python 3.5, `python -m pip install "pip==20.3.4"`).
 - On Windows, use a 64-bit Python: there is no 32-bit wheel.
 - On an Intel Mac, a Python built against a pre-11 macOS SDK reports its system as macOS 10.16. Use pip 24.1 or newer, or run `SYSTEM_VERSION_COMPAT=0 pip install groupdocs-signature-net`.
+
+**``ImportError: /lib64/libc.so.6: version `GLIBC_2.38' not found (required by .../groupdocs/signature.cpython-312-x86_64-linux-gnu.so)``** (Linux; the file name carries your Python version): version 26.1 is installed. Its Linux wheel needs glibc 2.38 although its tag promises any Linux, so pip installs it on RHEL 8 and 9, Debian 12 and Ubuntu 22.04, and the import fails there. Upgrade with `pip install --upgrade groupdocs-signature-net`: 26.10 and later need glibc 2.27 and run on a stock RHEL 9.
 
 **`pip install groupdocs_signature_net-*.whl` fails in PowerShell**: PowerShell does not expand a `*` wildcard for a native command. Name the wheel file explicitly.
 
